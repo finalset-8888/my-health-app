@@ -28,7 +28,7 @@ sleep_hours = round(sleep_seconds / 3600, 1) if sleep_seconds else 0
 
 # 2. Gemini AIで健康アドバイスを生成
 genai.configure(api_key=os.environ["GEMINI_API_KEY"])
-model = genai.GenerativeModel("gemini-2.5-flash")
+model = genai.GenerativeModel("gemini-3.5-flash-lite")
 
 prompt = f"""
 あなたはプロの健康管理トレーナーです。以下の本日のGarminデータをもとに、体調評価とアドバイスをJSON形式のみで出力してください。余計な解説やマークダウン記号（```jsonなど）は一切含めないでください。
