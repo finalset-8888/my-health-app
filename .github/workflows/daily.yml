@@ -3,9 +3,7 @@ name: Daily Garmin Update
 
 on:
   schedule:
-    # 毎日 日本時間の朝7:00（UTC 22:00）に自動実行
     - cron: '0 22 * * *'
-  # 手動でもいつでも実行できるようにする設定
   workflow_dispatch:
 
 permissions:
