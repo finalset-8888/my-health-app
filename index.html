@@ -1,432 +1,89 @@
+html
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <!-- iPhoneの画面幅にぴったり合わせ、ズームによるレイアウト崩れを防ぐ設定 -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>My Health & Garmin Sync</title>
-  <!-- Tailwind CSS（デザインを簡単に美しく整えるためのツール） -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- 日本語が見やすいフォント（Noto Sans JP）の読み込み -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Health AI</title>
   <style>
-    /* アプリ全体の基本フォントと背景設定 */
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Inter", sans-serif;
-      background-color: #E2E8F0; /* PCで見たときの外側の背景色 */
-      color: #1E293B;
-      -webkit-tap-highlight-color: transparent; /* タップ時の不要なハイライトを消す */
-    }
-
-    /* 数字部分をきれいに揃える設定 */
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-      font-family: "Inter", "Noto Sans JP", sans-serif;
-    }
-
-    /* 円形ゲージのアニメーション設定 */
-    .progress-ring__circle {
-      transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.5s ease;
-      transform: rotate(-90deg);
-      transform-origin: 50% 50%;
-    }
-
-    /* 同期アイコンの回転アニメーション */
-    @keyframes spinOnce {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-    .animate-spin-once {
-      animation: spinOnce 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    /* iPhone下部のホームバー（セーフエリア）への配慮 */
-    .safe-bottom {
-      padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f2f5f8; color: #333; margin: 0; padding: 20px; }
+    .container { max-width: 480px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 20px; }
+    .header h1 { font-size: 22px; margin: 0; color: #1a202c; }
+    .date { font-size: 13px; color: #718096; margin-top: 4px; }
+    .card { background: #fff; border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .score-box { text-align: center; background: linear-gradient(135deg, #3182ce, #38b2ac); color: #fff; }
+    .score-label { font-size: 14px; opacity: 0.9; }
+    .score-val { font-size: 48px; font-weight: bold; margin: 4px 0; }
+    .score-msg { font-size: 15px; font-weight: 500; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .stat-card { background: #fff; border-radius: 14px; padding: 14px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .stat-title { font-size: 12px; color: #718096; margin-bottom: 6px; }
+    .stat-num { font-size: 20px; font-weight: bold; color: #2d3748; }
+    .advice-title { font-size: 16px; font-weight: bold; color: #2b6cb0; margin-bottom: 8px; display: flex; align-items: center; }
+    .advice-text { font-size: 14px; line-height: 1.6; color: #4a5568; margin: 0; }
   </style>
 </head>
-<body class="min-h-screen flex justify-center items-start sm:py-6">
-
-  <!-- スマホ画面コンテナ（最大幅430px＝iPhone Pro Maxサイズ） -->
-  <div class="w-full max-w-[430px] min-h-screen sm:min-h-[844px] bg-[#F4F7F9] sm:rounded-[2.5rem] sm:shadow-2xl sm:border sm:border-white/60 flex flex-col justify-between overflow-hidden relative">
-
-    <!-- メインコンテンツエリア -->
-    <div class="p-5 space-y-5 flex-1 overflow-y-auto">
-      
-      <!-- ヘッダー：日付と同期ステータス -->
-      <header class="flex items-center justify-between pt-1">
-        <div>
-          <p id="current-date" class="text-xs font-medium text-slate-500 tracking-wide">2026年12月4日 (金)</p>
-          <h1 class="text-xl font-bold text-slate-800 tracking-tight">今日のコンディション</h1>
-        </div>
-        <!-- Garmin連携風バッジ -->
-        <div class="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full shadow-sm border border-slate-100">
-          <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span class="text-[11px] font-semibold text-slate-600">Garmin 同期済</span>
-        </div>
-      </header>
-
-      <!-- ==========================================
-           1. 今日の体調スコア ＆ Garminデータカード
-           ========================================== -->
-      <section class="bg-white rounded-3xl p-5 shadow-[0_4px_20px_-4px_rgba(15,23,42,0.06)] border border-slate-100/80">
-        
-        <!-- 体調スコア（円形ゲージ） -->
-        <div class="flex flex-col items-center justify-center pt-1 pb-5 border-b border-slate-100">
-          <div class="relative w-36 h-36 flex items-center justify-center">
-            <!-- SVGによる円形プログレスバー -->
-            <svg class="w-full h-full" viewBox="0 0 120 120">
-              <!-- 背景の薄い円 -->
-              <circle
-                cx="60" cy="60" r="50"
-                fill="none"
-                stroke="#F1F5F9"
-                stroke-width="10"
-              />
-              <!-- スコアに応じて伸びる円（円周 = 2 * π * 50 ≒ 314.16） -->
-              <circle
-                id="score-ring"
-                class="progress-ring__circle"
-                cx="60" cy="60" r="50"
-                fill="none"
-                stroke="#0EA5E9"
-                stroke-width="10"
-                stroke-linecap="round"
-                stroke-dasharray="314.16"
-                stroke-dashoffset="69.11"
-              />
-            </svg>
-            <!-- 円の中央テキスト -->
-            <div class="absolute inset-0 flex flex-col items-center justify-center">
-              <span class="text-[11px] font-medium text-slate-400">体調スコア</span>
-              <div class="flex items-baseline mt-0.5">
-                <span id="score-value" class="text-4xl font-extrabold text-slate-800 tabular-nums tracking-tight">78</span>
-                <span class="text-sm font-bold text-slate-500 ml-0.5">点</span>
-              </div>
-              <!-- ステータスバッジ -->
-              <span id="score-badge" class="mt-1 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-sky-50 text-sky-600">
-                良好
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Garmin仮データ（2x2グリッド） -->
-        <div class="grid grid-cols-2 gap-3 pt-4">
-          
-          <!-- 項目1：睡眠時間 -->
-          <div class="bg-slate-50/80 rounded-2xl p-3.5 border border-slate-100/80">
-            <div class="flex items-center gap-1.5 text-indigo-500 mb-1">
-              <!-- 月アイコン -->
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
-              </svg>
-              <span class="text-xs font-semibold text-slate-500">睡眠時間</span>
-            </div>
-            <p id="sleep-value" class="text-lg font-bold text-slate-800 tabular-nums">6時間45分</p>
-            <p id="sleep-sub" class="text-[11px] text-slate-400 mt-0.5">深い睡眠 1時間20分</p>
-          </div>
-
-          <!-- 項目2：Body Battery -->
-          <div class="bg-slate-50/80 rounded-2xl p-3.5 border border-slate-100/80">
-            <div class="flex items-center gap-1.5 text-emerald-500 mb-1">
-              <!-- バッテリー/稲妻アイコン -->
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-              </svg>
-              <span class="text-xs font-semibold text-slate-500">Body Battery</span>
-            </div>
-            <div class="flex items-baseline gap-1">
-              <p id="battery-value" class="text-lg font-bold text-slate-800 tabular-nums">72</p>
-              <span class="text-xs font-medium text-slate-400">/ 100</span>
-            </div>
-            <!-- バッテリー残量バー -->
-            <div class="w-full bg-slate-200/80 h-1.5 rounded-full mt-1.5 overflow-hidden">
-              <div id="battery-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-700" style="width: 72%"></div>
-            </div>
-          </div>
-
-          <!-- 項目3：歩数 -->
-          <div class="bg-slate-50/80 rounded-2xl p-3.5 border border-slate-100/80">
-            <div class="flex items-center gap-1.5 text-sky-500 mb-1">
-              <!-- 足跡アイコン -->
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
-              </svg>
-              <span class="text-xs font-semibold text-slate-500">歩数</span>
-            </div>
-            <p class="text-lg font-bold text-slate-800 tabular-nums">
-              <span id="steps-value">6,420</span><span class="text-xs font-medium text-slate-500 ml-0.5">歩</span>
-            </p>
-            <p class="text-[11px] text-slate-400 mt-0.5">目標 8,000歩</p>
-          </div>
-
-          <!-- 項目4：消費カロリー -->
-          <div class="bg-slate-50/80 rounded-2xl p-3.5 border border-slate-100/80">
-            <div class="flex items-center gap-1.5 text-orange-500 mb-1">
-              <!-- 炎アイコン -->
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path>
-              </svg>
-              <span class="text-xs font-semibold text-slate-500">消費カロリー</span>
-            </div>
-            <p class="text-lg font-bold text-slate-800 tabular-nums">
-              <span id="burned-value">1,980</span><span class="text-xs font-medium text-slate-500 ml-0.5">kcal</span>
-            </p>
-            <p class="text-[11px] text-slate-400 mt-0.5">基礎代謝 + 活動</p>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- ==========================================
-           2. 今日のAIアドバイスカード
-           ========================================== -->
-      <section class="bg-white rounded-3xl p-5 shadow-[0_4px_20px_-4px_rgba(15,23,42,0.06)] border border-slate-100/80 relative overflow-hidden">
-        <!-- 上部のアクセントライン -->
-        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-sky-400 via-teal-400 to-emerald-400"></div>
-
-        <!-- AIヘッダー -->
-        <div class="flex items-center justify-between mb-3.5">
-          <div class="flex items-center gap-2">
-            <div class="w-7 h-7 rounded-xl bg-gradient-to-br from-sky-500 to-teal-500 flex items-center justify-center text-white shadow-sm">
-              <!-- キラキラ（AI）アイコン -->
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
-              </svg>
-            </div>
-            <h2 class="text-base font-bold text-slate-800">今日のAIアドバイス</h2>
-          </div>
-          <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-teal-50 text-teal-600">AI Coach</span>
-        </div>
-
-        <!-- おすすめの運動 ＆ 目標摂取カロリー -->
-        <div class="space-y-2.5 mb-3.5">
-          <!-- おすすめの運動 -->
-          <div class="flex items-center justify-between bg-sky-50/70 border border-sky-100/80 rounded-2xl px-4 py-3">
-            <div class="flex items-center gap-2.5">
-              <span class="text-lg">👟</span>
-              <span class="text-xs font-bold text-slate-600">おすすめの運動</span>
-            </div>
-            <span id="advice-exercise" class="text-sm font-bold text-sky-700">早歩きウォーキング 25分</span>
-          </div>
-
-          <!-- 目標摂取カロリー -->
-          <div class="flex items-center justify-between bg-emerald-50/70 border border-emerald-100/80 rounded-2xl px-4 py-3">
-            <div class="flex items-center gap-2.5">
-              <span class="text-lg">🥗</span>
-              <span class="text-xs font-bold text-slate-600">目標摂取カロリー</span>
-            </div>
-            <span id="advice-calories" class="text-sm font-bold text-emerald-700 tabular-nums">2,150 kcal</span>
-          </div>
-        </div>
-
-        <!-- パーソナルアドバイス本文 -->
-        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-100">
-          <p id="advice-message" class="text-xs leading-relaxed text-slate-600">
-            睡眠とBody Batteryのバランスが良好です！夕方までに25分ほど早歩きを取り入れると、さらに質の高い睡眠につながります。
-          </p>
-        </div>
-      </section>
-
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>今日の健康コンディション</h1>
+      <div class="date" id="updated-at">データ読み込み中...</div>
     </div>
 
-    <!-- ==========================================
-         3. 下部アクションエリア（更新ボタン）
-         ========================================== -->
-    <footer class="bg-white/90 backdrop-blur-md border-t border-slate-200/70 px-5 pt-3.5 safe-bottom">
-      <button
-        id="update-btn"
-        onclick="simulateDataUpdate()"
-        class="w-full bg-gradient-to-r from-sky-500 to-teal-500 hover:from-sky-600 hover:to-teal-600 active:scale-[0.98] text-white font-bold text-sm py-3.5 px-6 rounded-2xl shadow-lg shadow-sky-500/25 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
-      >
-        <svg id="refresh-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-        </svg>
-        <span>データを更新（シミュレーション）</span>
-      </button>
-      <p id="last-updated" class="text-center text-[11px] text-slate-400 mt-2">
-        最終更新: たった今
-      </p>
-    </footer>
+    <div class="card score-box">
+      <div class="score-label">AI体調スコア</div>
+      <div class="score-val" id="score">--</div>
+      <div class="score-msg" id="condition-summary">データを取得しています</div>
+    </div>
 
+    <div class="grid">
+      <div class="stat-card">
+        <div class="stat-title">睡眠時間</div>
+        <div class="stat-num" id="sleep">-- 時間</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">Body Battery</div>
+        <div class="stat-num" id="bb">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">歩数</div>
+        <div class="stat-num" id="steps">-- 歩</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">消費カロリー</div>
+        <div class="stat-num" id="calories">-- kcal</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="advice-title">🏃 おすすめの運動・歩行</div>
+      <p class="advice-text" id="exercise-advice">読み込み中...</p>
+    </div>
+
+    <div class="card">
+      <div class="advice-title">🥗 目標摂取カロリー・食事</div>
+      <p class="advice-text" id="calorie-target">読み込み中...</p>
+    </div>
   </div>
 
-  <!-- ==========================================
-       JavaScript（データ切り替えとアニメーションの仕組み）
-       ========================================== -->
   <script>
-    // シミュレーション用の健康データパターン（Garminの数値とAIアドバイスが連動）
-    const healthScenarios = [
-      {
-        score: 78,
-        status: "良好",
-        color: "#0EA5E9", // スカイブルー
-        badgeBg: "bg-sky-50 text-sky-600",
-        sleep: "6時間45分",
-        sleepSub: "深い睡眠 1時間20分",
-        battery: 72,
-        batteryColor: "bg-emerald-500",
-        steps: 6420,
-        burned: 1980,
-        exercise: "早歩きウォーキング 25分",
-        targetCalories: "2,150 kcal",
-        message: "睡眠とBody Batteryのバランスが良好です！夕方までに25分ほど早歩きを取り入れると、さらに質の高い睡眠につながります。"
-      },
-      {
-        score: 92,
-        status: "絶好調",
-        color: "#10B981", // エメラルドグリーン
-        badgeBg: "bg-emerald-50 text-emerald-600",
-        sleep: "7時間50分",
-        sleepSub: "深い睡眠 1時間55分",
-        battery: 94,
-        batteryColor: "bg-emerald-500",
-        steps: 9850,
-        burned: 2340,
-        exercise: "軽いジョギング 30分",
-        targetCalories: "2,400 kcal",
-        message: "エネルギーがフル充電されています！今日は少し負荷の高い有酸素運動や筋トレに挑戦しても、しっかり回復できるコンディションです。"
-      },
-      {
-        score: 54,
-        status: "疲労気味",
-        color: "#F59E0B", // アンバー（オレンジ系）
-        badgeBg: "bg-amber-50 text-amber-600",
-        sleep: "5時間10分",
-        sleepSub: "深い睡眠 45分",
-        battery: 38,
-        batteryColor: "bg-amber-500",
-        steps: 3120,
-        burned: 1690,
-        exercise: "ゆったり散歩 15分・ストレッチ",
-        targetCalories: "1,900 kcal",
-        message: "睡眠不足によりBody Batteryが低下しています。無理な運動は控え、栄養バランスの良い食事と早めの就寝を心がけましょう。"
-      },
-      {
-        score: 84,
-        status: "快調",
-        color: "#0EA5E9",
-        badgeBg: "bg-sky-50 text-sky-600",
-        sleep: "7時間15分",
-        sleepSub: "深い睡眠 1時間35分",
-        battery: 81,
-        batteryColor: "bg-emerald-500",
-        steps: 8240,
-        burned: 2150,
-        exercise: "ウォーキング 20分 + 体幹トレ",
-        targetCalories: "2,250 kcal",
-        message: "すでに目標の8,000歩を達成しています！素晴らしいペースです。夕食はタンパク質を意識して摂ると筋肉の疲労回復が早まります。"
-      },
-      {
-        score: 65,
-        status: "やや疲れあり",
-        color: "#6366F1", // インディゴ
-        badgeBg: "bg-indigo-50 text-indigo-600",
-        sleep: "6時間05分",
-        sleepSub: "深い睡眠 1時間00分",
-        battery: 52,
-        batteryColor: "bg-sky-500",
-        steps: 4890,
-        burned: 1820,
-        exercise: "気分転換の散歩 20分",
-        targetCalories: "2,000 kcal",
-        message: "午後に向けて少しエネルギーが減少気味です。デスクワークの合間に背伸びや軽い散歩をして、血流をリフレッシュさせましょう。"
-      }
-    ];
-
-    // 現在表示中のパターン番号を記憶（同じものが連続で出ないようにするため）
-    let currentIndex = 0;
-
-    // ページ読み込み時に今日の日付を自動セット
-    document.addEventListener("DOMContentLoaded", () => {
-      const now = new Date();
-      const days = ["日", "月", "火", "水", "木", "金", "土"];
-      const dateStr = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 (${days[now.getDay()]})`;
-      document.getElementById("current-date").textContent = dateStr;
-    });
-
-    // 数字を滑らかにカウントアップ・ダウンさせる関数
-    function animateNumber(elementId, start, end, duration, useComma = false) {
-      const element = document.getElementById(elementId);
-      const startTime = performance.now();
-
-      function update(currentTime) {
-        const elapsed = currentTime - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        // 最初は速く、終わりに近づくとゆっくりになるイージング計算
-        const easeOut = 1 - Math.pow(1 - progress, 3);
-        const currentVal = Math.round(start + (end - start) * easeOut);
-
-        element.textContent = useComma ? currentVal.toLocaleString() : currentVal;
-
-        if (progress < 1) {
-          requestAnimationFrame(update);
-        }
-      }
-      requestAnimationFrame(update);
-    }
-
-    // 「データを更新（シミュレーション）」ボタンが押されたときの処理
-    function simulateDataUpdate() {
-      // 1. アイコンを回転させて同期中を演出
-      const icon = document.getElementById("refresh-icon");
-      icon.classList.remove("animate-spin-once");
-      void icon.offsetWidth; // アニメーションをリセットするための記述
-      icon.classList.add("animate-spin-once");
-
-      // 2. 今とは違うランダムなシナリオを選ぶ
-      let nextIndex;
-      do {
-        nextIndex = Math.floor(Math.random() * healthScenarios.length);
-      } while (nextIndex === currentIndex);
-
-      const prevData = healthScenarios[currentIndex];
-      const nextData = healthScenarios[nextIndex];
-      currentIndex = nextIndex;
-
-      // 3. スコアと各種数値のアニメーション更新
-      animateNumber("score-value", prevData.score, nextData.score, 600, false);
-      animateNumber("battery-value", prevData.battery, nextData.battery, 600, false);
-      animateNumber("steps-value", prevData.steps, nextData.steps, 600, true);
-      animateNumber("burned-value", prevData.burned, nextData.burned, 600, true);
-
-      // 4. 円形ゲージの長さと色を更新（円周314.16に対してスコアの割合を計算）
-      const ring = document.getElementById("score-ring");
-      const circumference = 314.16;
-      const offset = circumference - (nextData.score / 100) * circumference;
-      ring.style.strokeDashoffset = offset;
-      ring.style.stroke = nextData.color;
-
-      // 5. ステータスバッジの更新
-      const badge = document.getElementById("score-badge");
-      badge.textContent = nextData.status;
-      badge.className = `mt-1 px-2.5 py-0.5 text-[11px] font-bold rounded-full transition-colors duration-300 ${nextData.badgeBg}`;
-
-      // 6. 睡眠時間とBody Batteryバーの更新
-      document.getElementById("sleep-value").textContent = nextData.sleep;
-      document.getElementById("sleep-sub").textContent = nextData.sleepSub;
-
-      const batteryBar = document.getElementById("battery-bar");
-      batteryBar.style.width = `${nextData.battery}%`;
-      batteryBar.className = `h-full rounded-full transition-all duration-700 ${nextData.batteryColor}`;
-
-      // 7. AIアドバイスの更新
-      document.getElementById("advice-exercise").textContent = nextData.exercise;
-      document.getElementById("advice-calories").textContent = nextData.targetCalories;
-      document.getElementById("advice-message").textContent = nextData.message;
-
-      // 8. 最終更新時刻を現在時刻に更新
-      const now = new Date();
-      const hours = String(now.getHours()).padStart(2, "0");
-      const minutes = String(now.getMinutes()).padStart(2, "0");
-      const seconds = String(now.getSeconds()).padStart(2, "0");
-      document.getElementById("last-updated").textContent = `最終更新: ${hours}:${minutes}:${seconds}（シミュレーション）`;
-    }
+    fetch('data.json?t=' + new Date().getTime())
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('updated-at').innerText = '最終更新: ' + data.updated_at;
+        document.getElementById('score').innerText = data.score + '点';
+        document.getElementById('condition-summary').innerText = data.condition_summary;
+        document.getElementById('sleep').innerText = data.sleep_hours + ' 時間';
+        document.getElementById('bb').innerText = data.body_battery;
+        document.getElementById('steps').innerText = data.steps.toLocaleString() + ' 歩';
+        document.getElementById('calories').innerText = data.calories.toLocaleString() + ' kcal';
+        document.getElementById('exercise-advice').innerText = data.exercise_advice;
+        document.getElementById('calorie-target').innerText = data.calorie_target;
+      })
+      .catch(err => {
+        document.getElementById('updated-at').innerText = '※まだ初回データが作成されていません（GitHub Actionsを実行してください）';
+      });
   </script>
 </body>
 </html>
