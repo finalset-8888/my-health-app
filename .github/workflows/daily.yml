@@ -1,0 +1,42 @@
+yaml
+name: Daily Garmin Update
+
+on:
+  schedule:
+    # 毎日 日本時間の朝7:00（UTC 22:00）に自動実行
+    - cron: '0 22 * * *'
+  # 手動でもいつでも実行できるようにする設定
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install libraries
+        run: pip install garminconnect google-generativeai
+
+      - name: Run health update script
+        env:
+          GARMIN_EMAIL: ${{ secrets.GARMIN_EMAIL }}
+          GARMIN_PASSWORD: ${{ secrets.GARMIN_PASSWORD }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python update_health.py
+
+      - name: Commit and push data
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add data.json
+          git commit -m "Update health data" || exit 0
+          git push
