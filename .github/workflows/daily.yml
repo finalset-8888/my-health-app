@@ -15,8 +15,7 @@ jobs:
           python-version: '3.11'
       - run: pip install garminconnect google-generativeai
       - env:
-          GARMIN_EMAIL: ${{ secrets.GARMIN_EMAIL }}
-          GARMIN_PASSWORD: ${{ secrets.GARMIN_PASSWORD }}
+          GARMIN_TOKENS: ${{ secrets.GARMIN_TOKENS }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python update_health.py
       - run: |
