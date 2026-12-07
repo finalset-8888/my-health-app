@@ -1,12 +1,12 @@
 {
   "updated_at": "2026-12-07",
-  "steps": 4080,
-  "calories": 1693.0,
-  "body_battery": 21,
-  "stress": 33,
+  "steps": 4693,
+  "calories": 2363.0,
+  "body_battery": 5,
+  "stress": 34,
   "sleep_hours": 6.4,
-  "score": 45,
-  "condition_summary": "睡眠不足と疲労蓄積で要休息",
-  "exercise_advice": "BodyBatteryが21と低いため、激しい運動は避け、軽めの散歩程度に留めて身体を休めましょう。",
-  "calorie_target": "1,600〜1,800 kcal。疲労回復を促す良質なタンパク質とビタミンB群を意識して摂りましょう。"
+  "score": 35,
+  "condition_summary": "極度の疲労状態です",
+  "exercise_advice": "Body Batteryが枯渇しているため、本日の激しい運動は避け、軽めの散歩程度に留めて十分な休息を取りましょう。",
+  "calorie_target": "2,200〜2,400 kcal。疲労回復のため、タンパク質とビタミンB群を意識した消化の良い食事を摂りましょう。"
 }
