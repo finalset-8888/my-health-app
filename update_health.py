@@ -1,21 +1,24 @@
 import os
 import json
+import base64
 from datetime import date
 from garminconnect import Garmin
 import google.generativeai as genai
 
-# 1. Garminにログインしてデータを取得
-email = os.environ["GARMIN_EMAIL"]
-password = os.environ["GARMIN_PASSWORD"]
+# 1. 保存したログイン済みの鍵（GARMIN_TOKENS）を復元してGarminに接続
+tokens_data = json.loads(base64.b64decode(os.environ["GARMIN_TOKENS"]).decode("utf-8"))
+os.makedirs("./garmin_tokens", exist_ok=True)
+for fname, content in tokens_data.items():
+    with open(f"./garmin_tokens/{fname}", "w", encoding="utf-8") as f:
+        f.write(content)
 
-client = Garmin(email, password)
-client.login()
+client = Garmin()
+client.login("./garmin_tokens")
 
 today = date.today().isoformat()
 stats = client.get_stats(today)
 sleep = client.get_sleep_data(today)
 
-# 必要なデータを抽出（データがない場合は0や不明にする）
 steps = stats.get("totalSteps", 0)
 calories = stats.get("totalKilocalories", 0)
 body_battery = stats.get("bodyBatteryMostRecentValue", "不明")
