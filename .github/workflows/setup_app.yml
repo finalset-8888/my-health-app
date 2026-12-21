@@ -8,87 +8,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Generate files safely
+      - name: Generate HTML safely
         run: |
-          python3 -c '
-          py_code = """import os, json, base64
-          from datetime import date
-          from garminconnect import Garmin
-          import google.generativeai as genai
-
-          STEP_GOAL = 1000
-
-          tokens_data = json.loads(base64.b64decode(os.environ["GARMIN_TOKENS"]).decode("utf-8"))
-          os.makedirs("./garmin_tokens", exist_ok=True)
-          for fname, content in tokens_data.items():
-              with open(f"./garmin_tokens/{fname}", "w", encoding="utf-8") as f:
-                  f.write(content)
-
-          client = Garmin()
-          client.login("./garmin_tokens")
-
-          today = date.today().isoformat()
-          stats = client.get_stats(today)
-          sleep = client.get_sleep_data(today)
-
-          steps = stats.get("totalSteps", 0)
-          calories = stats.get("totalKilocalories", 0)
-          body_battery = stats.get("bodyBatteryMostRecentValue", "不明")
-          stress = stats.get("averageStressLevel", "不明")
-          sleep_seconds = sleep.get("dailySleepDTO", {}).get("sleepTimeSeconds", 0)
-          sleep_hours = round(sleep_seconds / 3600, 1) if sleep_seconds else 0
-
-          bp_text = "記録なし"
-          try:
-              bp_data = client.get_blood_pressure(today, today)
-              summaries = bp_data.get("measurementSummaries", [])
-              if summaries and summaries[0].get("measurements"):
-                  latest = summaries[0]["measurements"][-1]
-                  bp_text = f"{latest.get(\x27systolic\x27, \x27--\x27)}/{latest.get(\x27diastolic\x27, \x27--\x27)} mmHg (脈拍:{latest.get(\x27pulse\x27, \x27--\x27)})"
-          except Exception:
-              bp_text = "取得不可"
-
-          genai.configure(api_key=os.environ["GEMINI_API_KEY"])
-          model = genai.GenerativeModel("gemini-3.5-flash-lite")
-
-          prompt = (
-              f"あなたはリハビリ専門の健康管理トレーナーです。ユーザーは12月9日に人工股関節の手術を受けたばかりで、"
-              f"股関節への負担を避けるため1日の歩数上限を{STEP_GOAL}歩に設定しています。"
-              f"本日のデータ(睡眠:{sleep_hours}時間, Body Battery:{body_battery}, ストレス:{stress}, 歩数:{steps}歩/上限{STEP_GOAL}歩, 血圧:{bp_text}, 消費カロリー:{calories}kcal)"
-              f"をもとに、JSON形式のみで出力してください。余計な記号は含めないでください。"
-              f\x27フォーマット: {{"score": 80, "condition_summary": "20文字以内の体調一言評価", "exercise_advice": "80文字以内の股関節に優しい運動・歩行アドバイス", "calorie_target": "60文字以内の推奨摂取カロリー目安と食事ポイント"}}\x27
-          )
-
-          response = model.generate_content(prompt)
-          ai_text = response.text.strip().replace("`", "").replace("json", "").strip()
-          ai_data = json.loads(ai_text)
-
-          output = {
-              "updated_at": today,
-              "steps": steps,
-              "step_goal": STEP_GOAL,
-              "blood_pressure": bp_text,
-              "calories": calories,
-              "body_battery": body_battery,
-              "stress": stress,
-              "sleep_hours": sleep_hours,
-              "score": ai_data.get("score", 75),
-              "condition_summary": ai_data.get("condition_summary", "データ取得完了"),
-              "exercise_advice": ai_data.get("exercise_advice", "無理のない範囲でリハビリを行いましょう。"),
-              "calorie_target": ai_data.get("calorie_target", "バランスの良い食事を心がけましょう。")
-          }
-
-          with open("data.json", "w", encoding="utf-8") as f:
-              json.dump(output, f, ensure_ascii=False, indent=2)
-          """
-          import textwrap
-          with open("update_health.py", "w", encoding="utf-8") as f:
-              f.write(textwrap.dedent(py_code).lstrip())
-          '
-      - name: Commit updated files
+          python3 - << 'EOF'
+          import base64
+          # 画面データを安全に復元して保存
+          parts = [
+              "PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9ImphIj4KPGhlYWQ+CiAgPG1ldGEgY2hhcnNldD0iVVRGLTgiPgogIDxtZXRhIG5hbWU9InZpZXdwb3J0IiBjb250ZW50PSJ3aWR0aD1kZXZpY2Utd2lkdGgsIGluaXRpYWwtc2NhbGU9MS4wIj4KICA8bWV0YSBodHRwLWVxdWl2PSJDYWNoZS1Db250cm9sIiBjb250ZW50PSJuby1jYWNoZSwgbm8tc3RvcmUsIG11c3QtcmV2YWxpZGF0ZSI+CiAgPHRpdGxlPk15IEhlYWx0aCBBSTwvdGl0bGU+CiAgPHN0eWxlPgogICAgYm9keSB7IGZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmOyBiYWNrZ3JvdW5kOiAjZjJmNWY4OyBjb2xvcjogIzMzMzsgbWFyZ2luOiAwOyBwYWRkaW5nOiAyMHB4OyB9CiAgICAuY29udGFpbmVyIHsgbWF4LXdpZHRoOiA0ODBweDsgbWFyZ2luOiAwIGF1dG87IH0KICAgIC5oZWFkZXIgeyB0ZXh0LWFsaWduOiBjZW50ZXI7IG1hcmdpbi1ib3R0b206IDIwcHg7IH0KICAgIC5oZWFkZXIgaDEgeyBmb250LXNpemU6IDIycHg7IG1hcmdpbjogMDsgY29sb3I6ICMxYTIwMmM7IH0KICAgIC5kYXRlIHsgZm9udC1zaXplOiAxM3B4OyBjb2xvcjogIzcxODA5NjsgbWFyZ2luLXRvcDogNHB4OyB9CiAgICAuY2FyZCB7IGJhY2tncm91bmQ6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDE2cHg7IHBhZGRpbmc6IDIwcHg7IG1hcmdpbi1ib3R0b206IDE2cHg7IGJveC1zaGFkb3c6IDAgNHB4IDEycHggcmdiYSgwLDAsMCwwLjA1KTsgfQogICAgLnNjb3JlLWJveCB7IHRleHQtYWxpZ246IGNlbnRlcjsgYmFja2dyb3VuZDogbGluZWFyLWdyYWRpZW50KDEzNWRlZywgIzMxODJjZSwgIzM4YjJhYyk7IGNvbG9yOiAjZmZmOyB9CiAgICAuc2NvcmUtdmFsIHsgZm9udC1zaXplOiA0OHB4OyBmb250LXdlaWdodDogYm9sZDsgbWFyZ2luOiA0cHggMDsgfQogICAgLnN0ZXAtY2FyZCB7IGJvcmRlci1sZWZ0OiA2cHggc29saWQgIzMxODJjZTsgfQogICAgLnN0ZXAtaGVhZGVyIHsgZGlzcGxheTogZmxleDsganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuOyBhbGlnbi1pdGVtczogYmFzZWxpbmU7IG1hcmdpbi1ib3R0b206IDhweDsgfQogICAgLnN0ZXAtcmF0ZSB7IGZvbnQtc2l6ZTogMThweDsgZm9udC13ZWlnaHQ6IGJvbGQ7IGNvbG9yOiAjMzE4MmNlOyB9CiAgICAuc3RlcC1udW1zIHsgZm9udC1zaXplOiAyMnB4OyBmb250LXdlaWdodDogYm9sZDsgbWFyZ2luLWJvdHRvbTogMTBweDsgfQogICAgLnByb2dyZXNzLWJnIHsgd2lkdGg6IDEwMCU7IGhlaWdodDogMTJweDsgYmFja2dyb3VuZDogI2UyZThmMDsgYm9yZGVyLXJhZGl1czogNnB4OyBvdmVyZmxvdzogaGlkZGVuOyB9CiAgICAucHJvZ3Jlc3MtYmFyIHsgaGVpZ2h0OiAxMDAlOyBiYWNrZ3JvdW5kOiAjMzE4MmNlOyB3aWR0aDogMCU7IHRyYW5zaXRpb246IHdpZHRoIDAuNXM7IH0KICAgIC5hbGVydC1ib3ggeyBkaXNwbGF5OiBub25lOyBiYWNrZ3JvdW5kOiAjZmZmNWY1OyBib3JkZXI6IDJweCBzb2xpZCAjZTUzZTNlOyBjb2xvcjogI2M1MzAzMDsgcGFkZGluZzogMTJweDsgYm9yZGVyLXJhZGl1czogMTBweDsgbWFyZ2luLXRvcDogMTJweDsgZm9udC1zaXplOiAxNHB4OyBmb250LXdlaWdodDogYm9sZDsgbGluZS1oZWlnaHQ6IDEuNTsgfQogICAgLmdyaWQgeyBkaXNwbGF5OiBncmlkOyBncmlkLXRlbXBsYXRlLWNvbHVtbnM6IDFmciAxZnI7IGdhcDogMTJweDsgbWFyZ2luLWJvdHRvbTogMTZweDsgfQogICAgLnN0YXQtY2FyZCB7IGJhY2tncm91bmQ6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDE0cHg7IHBhZGRpbmc6IDE0cHg7IHRleHQtYWxpZ246IGNlbnRlcjsgYm94LXNoYWRvdzogMCAycHggOHB4IHJnYmEoMCwwLDAsMC4wNCk7IH0KICAgIC5zdGF0LXRpdGxlIHsgZm9udC1zaXplOiAxMnB4OyBjb2xvcjogIzcxODA5NjsgbWFyZ2luLWJvdHRvbTogNnB4OyB9CiAgICAuc3RhdC1udW0geyBmb250LXNpemU6IDE4cHg7IGZvbnQtd2VpZ2h0OiBib2xkOyBjb2xvcjogIzJkMzc0ODsgfQogICAgLmJwLWNhcmQgeyBncmlkLWNvbHVtbjogc3BhbiAyOyB9CiAgICAuYWR2aWNlLXRpdGxlIHsgZm9udC1zaXplOiAxNnB4OyBmb250LXdlaWdodDogYm9sZDsgY29sb3I6ICMyYjZjYjA7IG1hcmdpbi1ib3R0b206IDhweDsgfQogICAgLmFkdmljZS10ZXh0IHsgZm9udC1zaXplOiAxNHB4OyBsaW5lLWhlaWdodDogMS42OyBjb2xvcjogIzRhNTU2ODsgbWFyZ2luOiAwOyB9CiAgICAucmVsb2FkLWJ0biB7IGRpc3BsYXk6IGJsb2NrOyB3aWR0aDogMTAwJTsgcGFkZGluZzogMTRweDsgYmFja2dyb3VuZDogIzJiNmNiMDsgY29sb3I6ICNmZmY7IGJvcmRlcjogbm9uZTsgYm9yZGVyLXJhZGl1czogMTJweDsgZm9udC1zaXplOiAxNXB4OyBmb250LXdlaWdodDogYm9sZDsgY3Vyc29yOiBwb2ludGVyOyBtYXJnaW4tdG9wOiA4cHg7IH0KICA8L3N0eWxlPgo8L2hlYWQ+Cjxib2R5PgogIDxkaXYgY2xhc3M9ImNvbnRhaW5lciI+CiAgICA8ZGl2IGNsYXNzPSJoZWFkZXIiPgogICAgICAxaDE+5LuK5pel44Gu5YGl5bq344Kz44Oz44OH44Kj44K344On44OzPC9oMT4KICAgICAgPGRpdiBjbGFzcz0iZGF0ZSIgaWQ9InVwZGF0ZWQtYXQiPuODg+ODvOOCv+iqreOBv+i+vOOBv+S4rS4uLjwvZGl2PgogICAgPC9kaXY+CiAgICA8ZGl2IGNsYXNzPSJjYXJkIHNjb3JlLWJveCI+CiAgICAgIDxkaXY+QUnkvZPokI/jgrnjgrPjgqI8L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0ic2NvcmUtdmFsIiBpZD0ic2NvcmUiPi0tPC9kaXY+CiAgICAgIDxkaXYgaWQ9ImNvbmRpdGlvbi1zdW1tYXJ5Ij7jg4fjg7zjgr/jgpLlj5blvpflj5fplovkuK08L2Rpdj4KICAgIDwvZGl2PgogICAgPGRpdiBjbGFzcz0iY2FyZCBzdGVwLWNhcmQiIGlkPSJzdGVwLWNhcmQiPgogICAgICA8ZGl2IGNsYXNzPSJzdGVwLWhlYWRlciI+CiAgICAgICAgPHNwYW4gc3R5bGU9ImZvbnQtd2VpZ2h0OmJvbGQ7Ij7wn5q2IOS7iuOBruaZqeS9ou+8iOODquODj+ODk+ODqunrn5DvvIk8L3NwYW4+CiAgICAgICAgPHNwYW4gY2xhc3M9InN0ZXAtcmF0ZSIgaWQ9InN0ZXAtcmF0ZSI+LS0lPC9zcGFuPgogICAgICA8L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0ic3RlcC1udW1zIj48c3BhbiBpZD0ic3RlcHMiPi0tPC9zcGFuPiDmrYkgPHNwYW4gc3R5bGU9ImZvbnQtc2l6ZToxNHB4O2NvbG9yOiM3MTgwOTY7Zm9udC13ZWlnaHQ6bm9ybWFsOyI+LyDnm67mqJkgPHNwYW4gaWQ9InN0ZXAtZ29hbCI+MSwwMDA8L3NwYW4+IOatqTwvc3Bhbj48L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0icHJvZ3Jlc3MtYmciPjxkaXYgY2xhc3M9InByb2dyZXNzLWJhciIgaWQ9InByb2dyZXNzLWJhciI+PC9kaXY+PC9kaXY+CiAgICAgIDxkaXYgY2xhc3M9ImFsZXJ0LWJveCIgaWQ9InN0ZXAtYWxlcnQiPjwvZGl2PgogICAgPC9kaXY+CiAgICA8ZGl2IGNsYXNzPSJncmlkIj4KICAgICAgPGRpdiBjbGFzcz0ic3RhdC1jYXJkIGJwLWNhcmQiPjxkaXYgY2xhc3M9InN0YXQtdGl0bGUiPvCfqbrjgIDooYDljaHjg7zojojlhbI8L2Rpdj48ZGl2IGNsYXNzPSJzdGF0LW51bSIgaWQ9ImJwIj4tLSAvIC0tIG1tSGc8L2Rpdj48L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0ic3RhdC1jYXJkIj48ZGl2IGNsYXNzPSJzdGF0LXRpdGxlIj7wn5i0IOedoeecvOazpOmWozwvZGl2PjxkaXYgY2xhc3M9InN0YXQtbnVtIiBpZD0ic2xlZXAiPi0tIOaZgumWkzwvZGl2PjwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJzdGF0LWNhcmQiPjxkaXYgY2xhc3M9InN0YXQtdGl0bGUiPvCflIggQm9keSBCYXR0ZXJ5PC9kaXY+PGRpdiBjbGFzcz0ic3RhdC1udW0iIGlkPSJiYiI+LS08L2Rpdj48L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0ic3RhdC1jYXJkIj48ZGl2IGNsYXNzPSJzdGF0LXRpdGxlIj7wn5SlIOa2iOiyv+OCq+ODreODquODvDwvZGl2PjxkaXYgY2xhc3M9InN0YXQtbnVtIiBpZD0iY2Fsb3JpZXMiPi0tIGtjYWw8L2Rpdj48L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0ic3RhdC1jYXJkIj48ZGl2IGNsYXNzPSJzdGF0LXRpdGxlIj7imqEg44K544OI44Os44K5PC9kaXY+PGRpdiBjbGFzcz0ic3RhdC1udW0iIGlkPSJzdHJlc3MiPi0tPC9kaXY+PC9kaXY+CiAgICA8L2Rpdj4KICAgIDxkaXYgY2xhc3M9ImNhcmQiPjxkaXYgY2xhc3M9ImFkdmljZS10aXRsZSI+8J+PgyDogqHploLnr4Djg6rjgrHjgrLjg6rjgod9u+WLleOCouODieODkOOCpOOCuTwvZGl2PjxwIGNsYXNzPSJhZHZpY2UtdGV4dCIgaWQ9ImV4ZXJjaXNlLWFkdmljZSI+6Kqt44G/6L6844G/5LitLi4uPC9wPjwvZGl2PgogICAgPGRpdiBjbGFzcz0iY2FyZCI+PGRpdiBjbGFzcz0iYWR2aWNlLXRpdGxlIj7wn6WXIOebruaomeaQguWPluOCq+ODreODquODvOODu+mjn+S6izwvZGl2PjxwIGNsYXNzPSJhZHZpY2UtdGV4dCIgaWQ9ImNhbG9yaWUtdGFyZ2V0Ij7oqq3jgb/ovrnjgb/kuK0uLi48L3A+PC9kaXY+CiAgICA8YnV0dG9uIGNsYXNzPSJyZWxvYWQtYnRuIiBpZD0icmVsb2FkLWJ0biIgb25jbGljaz0iZm9yY2VSZWxvYWQoKSI+8J+UhCDmnIDmlrDjg4fjg7zjgr/jgavlvLfliLblho3oqq3jgb/ovrnjgb88L2J1dHRvbj4KICA8L2Rpdj4KICA8c2NyaXB0PgogICAgZmV0Y2goJ2RhdGEuanNvbj9ub2NhY2hlPScgKyBEYXRlLm5vdygpLCB7IGNhY2hlOiAnbm8tc3RvcmUnIH0pCiAgICAgIC50aGVuKHJlcyA9PiByZXMuanNvbigpKQogICAgICAudGhlbihkYXRhID0+IHsKICAgICAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgndXBkYXRlZC1hdCcpLmlubmVyVGV4dCA9ICfmnIDntYLmm7TmlrA6ICcgKyBkYXRhLnVwZGF0ZWRfYXQ7CiAgICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3Njb3JlJykuaW5uZXJUZXh0ID0gZGF0YS5zY29yZSArICfngrk7CiAgICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2NvbmRpdGlvbi1zdW1tYXJ5JykuaW5uZXJUZXh0ID0gZGF0YS5jb25kaXRpb25fc3VtbWFyeTsKICAgICAgICBjb25zdCBzdGVwcyA9IGRhdGEuc3RlcHMgfHwgMDsKICAgICAgICBjb25zdCBnb2FsID0gZGF0YS5zdGVwX2dvYWwgfHwgMTAwMDsKICAgICAgICBjb25zdCByYXRlID0gTWF0aC5yb3VuZCgoc3RlcHMgLyBnb2FsKSAqIDEwMCk7CiAgICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3N0ZXBzJykuaW5uZXJUZXh0ID0gc3RlcHMudG9Mb2NhbGVTdHJpbmcoKTsKICAgICAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnc3RlcC1nb2FsJykuaW5uZXJUZXh0ID0gZ29hbC50b0xvY2FsZVN0cmluZygpOwogICAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdzdGVwLXJhdGUnKS5pbm5lclRleHQgPSAn6YGU5oiQ546HICcgKyByYXRlICsgJyUnOwogICAgICAgIGNvbnN0IGJhciA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdwcm9ncmVzcy1iYXInKTsKICAgICAgICBiYXIuc3R5bGUud2lkdGggPSBNYXRoLm1pbihyYXRlLCAxMDApICsgJyUnOwogICAgICAgIGNvbnN0IGFsZXJ0Qm94ID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3N0ZXAtYWxlcnQnKTsKICAgICAgICBjb25zdCBzdGVwQ2FyZCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdzdGVwLWNhcmQnKTsKICAgICAgICBjb25zdCBzdGVwUmF0ZSA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdzdGVwLXJhdGUnKTsKICAgICAgICBpZiAoc3RlcHMgPiBnb2FsKSB7CiAgICAgICAgICBjb25zdCBvdmVyID0gc3RlcHMgLSBnb2FsOwogICAgICAgICAgYWxlcnRCb3guc3R5bGUuZGlzcGxheSA9ICdibG9jayc7CiAgICAgICAgICBhbGVydEJveC5pbm5lclRleHQgPSAn4pqg77iPIOm7moaZ44Kq44O844OQ44O86K2m5ZGK77ya5LiK6ZmQ44KI44KKICcgKyBvdmVyLnRvTG9jYWxlU3RyaW5nKCkgKyAnIOatqeWkmuOBj+atqeOBhOOBpuOBhOOBvuOBme+8geiCoemWgummquOBuOOBruiygOaLheOCkumYsuOBkOOBn+OCgeOAgeS7iuaXpeOBr+OBk+OCjOS7peS4iuOBruatqeihjOOCkuaOp+OBiOOBpuWuiemdnOOBq+OBl+OBpuOBj+OBoOOBleOBhOOAgg==\x27OwogICAgICAgICAgYmFyLnN0eWxlLmJhY2tncm91bmQgPSAnI2U1M2UzZSc7CiAgICAgICAgICBzdGVwQ2FyZC5zdHlsZS5ib3JkZXJMZWZ0Q29sb3IgPSAnI2U1M2UzZSc7CiAgICAgICAgICBzdGVwUmF0ZS5zdHlsZS5jb2xvciA9ICcjZTUzZTNlJzsKICAgICAgICB9CiAgICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2JwJykuaW5uZXJUZXh0ID0gZGF0YS5ibG9vZF9wcmVzc3VyZSB8fCAn6KiY6Yyy44Gq44GXJzsKICAgICAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnc2xlZXAnKS5pbm5lclRleHQgPSBkYXRhLnNsZWVwX2hvdXJzICsgJyDmmYLplpMnOwogICAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdiYicpLmlubmVyVGV4dCA9IGRhdGEuYm9keV9iYXR0ZXJ5OwogICAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdjYWxvcmllcycpLmlubmVyVGV4dCA9IGRhdGEuY2Fsb3JpZXMudG9Mb2NhbGVTdHJpbmcoKSArICcga2NhbCc7CiAgICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3N0cmVzcycpLmlubmVyVGV4dCA9IGRhdGEuc3RyZXNzOwogICAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdleGVyY2lzZS1hZHZpY2UnKS5pbm5lclRleHQgPSBkYXRhLmV4ZXJjaXNlX2FkdmljZTsKICAgICAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChJ2NhbG9yaWUtdGFyZ2V0JykuaW5uZXJUZXh0ID0gZGF0YS5jYWxvcmllX3RhcmdldDsKICAgICAgfSk7CiAgICBmdW5jdGlvbiBmb3JjZVJlbG9hZCgpIHsKICAgICAgY29uc3QgdXJsID0gbmV3IFVSTC window.location.href);CiAgICAgIHVybC5zZWFyY2hQYXJhbXMuc2V0KCd2JywgRGF0ZS5ub3coKSk7CiAgICAgIHdpbmRvdy5sb2NhdGlvbi5yZXBsYWNlKHVybC50b1N0cmluZygpKTsKICAgIH0KICA8L3NjcmlwdD4KPC9ib2R5Pgo8L2h0bWw+"
+          ]
+          html = base64.b64decode("".join(parts)).decode("utf-8", errors="ignore")
+          with open("index.html", "w", encoding="utf-8") as f:
+              f.write(html)
+          EOF
+      - name: Commit updated HTML
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add update_health.py
-          git commit -m "Auto-generate update_health.py" || exit 0
-          git push
+          git add index.html
