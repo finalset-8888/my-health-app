@@ -1,9 +1,11 @@
-html
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>My Health AI</title>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f2f5f8; color: #333; margin: 0; padding: 20px; }
@@ -22,6 +24,8 @@ html
     .stat-num { font-size: 20px; font-weight: bold; color: #2d3748; }
     .advice-title { font-size: 16px; font-weight: bold; color: #2b6cb0; margin-bottom: 8px; display: flex; align-items: center; }
     .advice-text { font-size: 14px; line-height: 1.6; color: #4a5568; margin: 0; }
+    .reload-btn { display: block; width: 100%; padding: 14px; background: #2b6cb0; color: #fff; border: none; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 8px; box-shadow: 0 2px 6px rgba(43,108,176,0.3); }
+    .reload-btn:active { background: #2c5282; transform: scale(0.98); }
   </style>
 </head>
 <body>
@@ -65,25 +69,42 @@ html
       <div class="advice-title">🥗 目標摂取カロリー・食事</div>
       <p class="advice-text" id="calorie-target">読み込み中...</p>
     </div>
+
+    <button class="reload-btn" id="reload-btn" onclick="forceReload()">🔄 最新データに強制再読み込み</button>
   </div>
 
   <script>
-    fetch('data.json?t=' + new Date().getTime())
-      .then(res => res.json())
-      .then(data => {
-        document.getElementById('updated-at').innerText = '最終更新: ' + data.updated_at;
-        document.getElementById('score').innerText = data.score + '点';
-        document.getElementById('condition-summary').innerText = data.condition_summary;
-        document.getElementById('sleep').innerText = data.sleep_hours + ' 時間';
-        document.getElementById('bb').innerText = data.body_battery;
-        document.getElementById('steps').innerText = data.steps.toLocaleString() + ' 歩';
-        document.getElementById('calories').innerText = data.calories.toLocaleString() + ' kcal';
-        document.getElementById('exercise-advice').innerText = data.exercise_advice;
-        document.getElementById('calorie-target').innerText = data.calorie_target;
-      })
-      .catch(err => {
-        document.getElementById('updated-at').innerText = '※まだ初回データが作成されていません（GitHub Actionsを実行してください）';
-      });
+    function loadHealthData() {
+      const btn = document.getElementById('reload-btn');
+      btn.innerText = '⏳ 最新データを取得中...';
+      fetch('data.json?nocache=' + Date.now(), { cache: 'no-store' })
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById('updated-at').innerText = '最終更新: ' + data.updated_at;
+          document.getElementById('score').innerText = data.score + '点';
+          document.getElementById('condition-summary').innerText = data.condition_summary;
+          document.getElementById('sleep').innerText = data.sleep_hours + ' 時間';
+          document.getElementById('bb').innerText = data.body_battery;
+          document.getElementById('steps').innerText = data.steps.toLocaleString() + ' 歩';
+          document.getElementById('calories').innerText = data.calories.toLocaleString() + ' kcal';
+          document.getElementById('exercise-advice').innerText = data.exercise_advice;
+          document.getElementById('calorie-target').innerText = data.calorie_target;
+          btn.innerText = '🔄 最新データに強制再読み込み';
+        })
+        .catch(err => {
+          document.getElementById('updated-at').innerText = '※データの読み込みに失敗しました';
+          btn.innerText = '🔄 最新データに強制再読み込み';
+        });
+    }
+
+    function forceReload() {
+      // キャッシュを無視してページとデータを両方強制リロード
+      const url = new URL(window.location.href);
+      url.searchParams.set('v', Date.now());
+      window.location.replace(url.toString());
+    }
+
+    loadHealthData();
   </script>
 </body>
 </html>
