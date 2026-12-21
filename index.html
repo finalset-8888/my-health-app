@@ -1,119 +1,53 @@
-My Health AI
-
-body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f2f5f8; color: #333; margin: 0; padding: 20px; }
-.container { max-width: 480px; margin: 0 auto; }
-.header { text-align: center; margin-bottom: 20px; }
-.header h1 { font-size: 22px; margin: 0; color: #1a202c; }
-.date { font-size: 13px; color: #718096; margin-top: 4px; }
-.card { background: #fff; border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-.score-box { text-align: center; background: linear-gradient(135deg, #3182ce, #38b2ac); color: #fff; }
-.score-label { font-size: 14px; opacity: 0.9; }
-.score-val { font-size: 48px; font-weight: bold; margin: 4px 0; }
-.score-msg { font-size: 15px; font-weight: 500; }
-.step-card { border-left: 6px solid #3182ce; }
-.step-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
-.step-title { font-size: 15px; font-weight: bold; color: #2d3748; }
-.step-rate { font-size: 18px; font-weight: bold; color: #3182ce; }
-.step-nums { font-size: 22px; font-weight: bold; color: #1a202c; margin-bottom: 10px; }
-.step-goal-sub { font-size: 14px; color: #718096; font-weight: normal; }
-.progress-bg { width: 100%; height: 12px; background: #e2e8f0; border-radius: 6px; overflow: hidden; }
-.progress-bar { height: 100%; background: #3182ce; width: 0%; transition: width 0.5s; }
-.alert-box { display: none; background: #fff5f5; border: 2px solid #e53e3e; color: #c53030; padding: 12px; border-radius: 10px; margin-top: 12px; font-size: 14px; font-weight: bold; line-height: 1.5; }
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
-.stat-card { background: #fff; border-radius: 14px; padding: 14px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-.stat-title { font-size: 12px; color: #718096; margin-bottom: 6px; }
-.stat-num { font-size: 18px; font-weight: bold; color: #2d3748; }
-.bp-card { grid-column: span 2; }
-.advice-title { font-size: 16px; font-weight: bold; color: #2b6cb0; margin-bottom: 8px; display: flex; align-items: center; }
-.advice-text { font-size: 14px; line-height: 1.6; color: #4a5568; margin: 0; }
-.reload-btn { display: block; width: 100%; padding: 14px; background: #2b6cb0; color: #fff; border: none; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 8px; box-shadow: 0 2px 6px rgba(43,108,176,0.3); }
-
-
-
-
-
-今日の健康コンディション
-データ読み込み中...
-AI体調スコア
---
-データを取得しています
-🚶 今日の歩数（リハビリ管理）
---%
-
-
--- 歩 / 目標 1,000 歩
-
-
-
-
-
-🩺 血圧・脈拍
--- / -- mmHg
-
-
-😴 睡眠時間
--- 時間
-
-
-🔋 Body Battery
---
-
-
-🔥 消費カロリー
--- kcal
-
-
-⚡ ストレス
---
-
-🏃 股関節リハビリ・運動アドバイス
-読み込み中...
-🥗 目標摂取カロリー・食事
-読み込み中...
-🔄 最新データに強制再読み込み
-function loadHealthData() {
-fetch('data.json?nocache=' + Date.now(), { cache: 'no-store' })
-.then(res => res.json())
-.then(data => {
-document.getElementById('updated-at').innerText = '最終更新: ' + data.updated_at;
-document.getElementById('score').innerText = data.score + '点';
-document.getElementById('condition-summary').innerText = data.condition_summary;
-const steps = data.steps || 0;
-const goal = data.step_goal || 1000;
-const rate = Math.round((steps / goal) * 100);
-document.getElementById('steps').innerText = steps.toLocaleString();
-document.getElementById('step-goal').innerText = goal.toLocaleString();
-document.getElementById('step-rate').innerText = '達成率 ' + rate + '%';
-const bar = document.getElementById('progress-bar');
-bar.style.width = Math.min(rate, 100) + '%';
-const alertBox = document.getElementById('step-alert');
-const stepCard = document.getElementById('step-card');
-const stepRate = document.getElementById('step-rate');
-if (steps > goal) {
-const over = steps - goal;
-alertBox.style.display = 'block';
-alertBox.innerText = '⚠️ 目標オーバー警告：上限より ' + over.toLocaleString() + ' 歩多く歩いています！股関節への負担を防ぐため、今日はこれ以上の歩行を控えて安静にしてください。';
-bar.style.background = '#e53e3e';
-stepCard.style.borderLeftColor = '#e53e3e';
-stepRate.style.color = '#e53e3e';
-} else {
-alertBox.style.display = 'none';
-bar.style.background = '#3182ce';
-stepCard.style.borderLeftColor = '#3182ce';
-stepRate.style.color = '#3182ce';
-}
-document.getElementById('bp').innerText = data.blood_pressure || '記録なし';
-document.getElementById('sleep').innerText = data.sleep_hours + ' 時間';
-document.getElementById('bb').innerText = data.body_battery;
-document.getElementById('calories').innerText = data.calories.toLocaleString() + ' kcal';
-document.getElementById('stress').innerText = data.stress;
-document.getElementById('exercise-advice').innerText = data.exercise_advice;
-document.getElementById('calorie-target').innerText = data.calorie_target;
-});
-}
-function forceReload() {
-const url = new URL(window.location.href);
-url.searchParams.set('v', Date.now());
-window.location.replace(url.toString());
-}
-loadHealthData();
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>My Health AI</title><style>
+body{font-family:sans-serif;background:#f2f5f8;color:#333;margin:0;padding:20px}
+.box{max-width:480px;margin:0 auto}
+.card{background:#fff;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.top{text-align:center;background:linear-gradient(135deg,#3182ce,#38b2ac);color:#fff}
+.big{font-size:42px;font-weight:bold;margin:4px 0}
+.bar-bg{width:100%;height:12px;background:#e2e8f0;border-radius:6px;overflow:hidden;margin-top:8px}
+.bar{height:100%;background:#3182ce;width:0%;transition:.4s}
+.warn{display:none;background:#fff5f5;border:2px solid #e53e3e;color:#c53030;padding:10px;border-radius:8px;margin-top:10px;font-weight:bold;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.item{background:#fff;border-radius:12px;padding:12px;text-align:center}
+.lbl{font-size:12px;color:#718096}.val{font-size:17px;font-weight:bold;margin-top:4px}
+.btn{width:100%;padding:14px;background:#2b6cb0;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:bold}
+</style></head><body><div class="box">
+<div style="text-align:center;margin-bottom:14px"><h2 style="margin:0">今日の健康コンディション</h2><div id="dt" style="font-size:13px;color:#718096">読込中...</div></div>
+<div class="card top"><div>AI体調スコア</div><div class="big" id="sc">--</div><div id="sm">取得中</div></div>
+<div class="card" id="scard" style="border-left:6px solid #3182ce">
+<div style="display:flex;justify-content:space-between;font-weight:bold"><span>🚶 歩数（リハビリ）</span><span id="rt" style="color:#3182ce">--%</span></div>
+<div style="font-size:20px;font-weight:bold;margin-top:6px"><span id="st">--</span> 歩 <span style="font-size:13px;color:#718096">/ 目標 <span id="gl">1,000</span> 歩</span></div>
+<div class="bar-bg"><div class="bar" id="bar"></div></div>
+<div class="warn" id="al"></div></div>
+<div class="grid">
+<div class="item" style="grid-column:span 2"><div class="lbl">🩺 血圧・脈拍</div><div class="val" id="bp">--</div></div>
+<div class="item"><div class="lbl">😴 睡眠</div><div class="val" id="sl">--</div></div>
+<div class="item"><div class="lbl">🔋 Body Battery</div><div class="val" id="bb">--</div></div>
+<div class="item"><div class="lbl">🔥 消費カロリー</div><div class="val" id="ca">--</div></div>
+<div class="item"><div class="lbl">⚡ ストレス</div><div class="val" id="sr">--</div></div>
+</div>
+<div class="card"><div style="font-weight:bold;color:#2b6cb0;margin-bottom:6px">🏃 リハビリ・歩行アドバイス</div><div id="ex" style="font-size:14px;line-height:1.5">--</div></div>
+<div class="card"><div style="font-weight:bold;color:#2b6cb0;margin-bottom:6px">🥗 目標摂取カロリー・食事</div><div id="fo" style="font-size:14px;line-height:1.5">--</div></div>
+<button class="btn" onclick="location.replace(location.pathname+'?v='+Date.now())">🔄 最新データに強制再読み込み</button>
+</div><script>
+fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
+document.getElementById("dt").innerText="最終更新: "+d.updated_at;
+document.getElementById("sc").innerText=d.score+"点";
+document.getElementById("sm").innerText=d.condition_summary;
+const s=d.steps||0,g=d.step_goal||1000,rt=Math.round(s/g*100);
+document.getElementById("st").innerText=s.toLocaleString();
+document.getElementById("gl").innerText=g.toLocaleString();
+document.getElementById("rt").innerText="達成率 "+rt+"%";
+const bar=document.getElementById("bar");bar.style.width=Math.min(rt,100)+"%";
+if(s>g){const al=document.getElementById("al");al.style.display="block";al.innerText="⚠️ 目標オーバー警告：上限より "+(s-g).toLocaleString()+" 歩多く歩いています！股関節への負担を防ぐため安静にしてください。";bar.style.background="#e53e3e";document.getElementById("scard").style.borderLeftColor="#e53e3e";document.getElementById("rt").style.color="#e53e3e";}
+document.getElementById("bp").innerText=d.blood_pressure||"記録なし";
+document.getElementById("sl").innerText=d.sleep_hours+" 時間";
+document.getElementById("bb").innerText=d.body_battery;
+document.getElementById("ca").innerText=d.calories.toLocaleString()+" kcal";
+document.getElementById("sr").innerText=d.stress;
+document.getElementById("ex").innerText=d.exercise_advice;
+document.getElementById("fo").innerText=d.calorie_target;
+});</script></body></html>
