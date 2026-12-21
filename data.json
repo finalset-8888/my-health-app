@@ -1,14 +1,14 @@
 {
   "updated_at": "2026-12-21",
-  "steps": 326,
+  "steps": 1727,
   "step_goal": 1000,
   "blood_pressure": "記録なし",
-  "calories": 1389.0,
-  "body_battery": 31,
-  "stress": 68,
+  "calories": 2265.0,
+  "body_battery": 7,
+  "stress": 58,
   "sleep_hours": 0,
-  "score": 45,
-  "condition_summary": "睡眠不足と疲労が蓄積し注意が必要",
-  "exercise_advice": "本日の歩数は326歩で制限内です。無理せず足首の曲げ伸ばしや室内での軽いストレッチだけにしましょう。",
-  "calorie_target": "消費カロリーは約1400kcalです。回復を促すため、たんぱく質とビタミンを意識したバランスの良い食事を心がけてください。"
+  "score": 25,
+  "condition_summary": "極度の疲労と睡眠不足",
+  "exercise_advice": "本日の歩数が上限を超えているため、歩行訓練は中止し足首の運動のみ行ってください。",
+  "calorie_target": "術後回復と安静を考慮し、バランス良く約1800kcalを目安に栄養を摂りましょう。"
 }
