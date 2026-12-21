@@ -1,1 +1,42 @@
-eyJnYXJtaW5fdG9rZW5zLmpzb24iOiAie1wiZGlfdG9rZW5cIjogXCJleUpoYkdjaU9pSlNVekkxTmlJc0luUjVjQ0k2SWtwWFZDSXNJbXRwWkNJNkltUnBMVzloZFhSb0xYTnBaMjVsY2kxd2NtOWtMVEl3TWpRdGNURWlmUS5leUp0WVc1aFoyVmtYM04wWVhSMWN5STZJazVQVkY5TlFVNUJSMFZFSWl3aWFYTnpJam9pYUhSMGNITTZMeTlrYVdGMWRHZ3VaMkZ5YldsdUxtTnZiU0lzSW0xbVlTSTZkSEoxWlN3aWNtVjJiMk5oZEdsdmJsOWxiR2xuYVdKcGJHbDBlU0k2V3lKSFRFOUNRVXhmVTBsSFRrOVZWQ0lzSWsxQlRrRkhSVVJmVTFSQlZGVlRJbDBzSW1Oc2FXVnVkRjkwZVhCbElqb2lWVTVFUlVaSlRrVkVJaXdpWjJGeWJXbHVYMmQxYVdRaU9pSXdPVGxoTW1ZM1ppMHlOelZoTFRSbU5Ea3RZamRoWkMwMlpEUmlOakkwWmpFMU0yRWlMQ0pqYkdsbGJuUmZhV1FpT2lKSFFWSk5TVTVmUTA5T1RrVkRWRjlOVDBKSlRFVmZRVTVFVWs5SlJGOUVTVjh5TURJMVVUSWlMQ0pqYkdsbGJuUmZaV052YzNsemRHVnRJam9pUTA5T1RrVkRWQ0lzSW5OamIzQmxJanBiSWs5TlZGOUVTVk5EVDFWT1ZGTmZVa1ZCUkNJc0lrUkpYME5QUVVOSVNVNUhYMWRTU1ZSRklpd2lSME5UWDFKQlEwVkpUbE5KUjBoVVUxOVNSVUZFSWl3aVIwRlNUVWxPVUVGWlgxZFNTVlJGSWl3aVFWUlFYMUpGUVVRaUxDSkhTRk5mVTBGTlJDSXNJa2xPVTBsSFNGUlRYMUpGUVVRaUxDSkhRMWhmUzBsRVgxZFNTVlJGSWl3aVQwMVVYMFJKVTBOUFZVNVVVMTlEVWtWQlZFVWlMQ0pEU1ZGZlFWQlFVMVJQVWtWZlUwVlNWa2xEUlZOZlExSkZRVlJGSWl3aVJFbGZWRTlWVFY5T1FWUkpWa1ZmVWtWUVQxSlVSVVJmUkVWVVFVbE1YMWRTU1ZSRklpd2lRMDlOVFZWT1NWUlpYME5QVlZKVFJWOVhVa2xVUlNJc0lrZERUMFpHUlZKZlYxSkpWRVVpTENKRVNWOUJVRWxmVWtWQlJDSXNJa1JVWDBOTVNVVk9WRjlCVGtGTVdWUkpRMU5mVjFKSlZFVWlMQ0pEU1ZGZlFWQlFVMVJQVWtWZlUwVlNWa2xEUlZOZlJFVk1SVlJGSWl3aVQwMVVYMU5WUWxORFVrbFFWRWxQVGw5U1JVRkVJaXdpUkVsZlEwOUJRMGhKVGtkZlVrVkJSQ0lzSWtOUFRrNUZRMVJmVWtWQlJDSXNJa2REVTE5U1FVTkZTVTVUU1VkSVZGTmZWMUpKVkVVaUxDSkhRMWhmVUVWVVgxSkZRVVFpTENKRFQwMU5WVTVKVkZsZlEwOVZVbE5GWDFKRlFVUWlMQ0pIVDB4R1gwRlFTVjlTUlVGRUlpd2lSME5ZWDFCRlZGOVhVa2xVUlNJc0lrZElVMTlWVUV4UFFVUWlMQ0pFU1ZaRlgwRlFTVjlTUlVGRUlpd2lRMGxSWDBGUVVGTlVUMUpGWDFORlVsWkpRMFZUWDFKRlFVUWlMQ0pEU1ZGZlFWQlFVMVJQVWtWZlUwVlNWa2xEUlZOZlZWQkVRVlJGSWl3aVEwOU9Ua1ZEVkY5WFVrbFVSU0lzSWtOUFRrNUZRMVJmVFVOVVgwUkJTVXhaWDB4UFIxOVNSVUZFSWl3aVIwRlNUVWxPVUVGWlgxSkZRVVFpTENKRVNWOVBRVlZVU0Y4eVgwRlZWRWhQVWtsYVFWUkpUMDVmUTA5RVJWOURVa1ZCVkVVaUxDSkhUMHhHWDBGUVNWOVhVa2xVUlNJc0lrbE9VMGxIU0ZSVFgxZFNTVlJGSWl3aVVGSlBSRlZEVkY5VFJVRlNRMGhmVWtWQlJDSXNJazlOVkY5RFFVMVFRVWxIVGw5U1JVRkVJaXdpUjBOUFJrWkZVbDlTUlVGRUlpd2lRVlJRWDFkU1NWUkZJaXdpUjBOWVgwdEpSRjlTUlVGRUlsMHNJbXhrY21RaU9qQXNJbVY0Y0NJNk1UYzVOelE0TlRFME9Td2lhV0YwSWpveE56azNNemt4TVRBeUxDSnFkR2tpT2lJM09XSTFaall5TVMwNFkyTmpMVFJpWkRndFlXTXlOeTAzWVdSaU16SXlPVFpoTjJRaWZRLk1HdWNKWU1WRmV5STMyT1ZDa1dGdFpUNXplWklpRmFwUExBYUZreGNpNHNRdm1jRTM5QnJ4czl4eDdsN21yeUQ3Z2ZWN3NCeGxjMlJUS0s3Z3Bta0ZOTUQzZmNFZEhuV2RxMGtHUVpRXzk1Q2d3bkQ1dWhhcVc4Mkw3azFqSklGS1RBUGtiZE9ZZGdrWlZEZV94V0lDanEtRXVXRlpLcTBRMDJhcDZQQlUtTS1FRjN4c0VzTFZWa3Y2TW5NX1FKcDZsckxPdTFWZ1MzNlplRzAtbmtIV1R5VUcyMGlPTDlTUWRPdTBET3gzanlrTEZTMDdCZ1l5eE5hLWtKNnhaUzUtMWtsa1N0RjVSWUNTMld4bWcxa2RjR2JYU1FxUWtLbm5SUkJvT0lfMEpuWXAxM2d4R2RUZWpoUTFieEhkam5nSDdDMDFTUEFoNGM5ZlBUdkF3aVZUd1wiLCBcImRpX3JlZnJlc2hfdG9rZW5cIjogXCJleUp5WldaeVpYTm9WRzlyWlc1V1lXeDFaU0k2SWpkbFpqQXpaVGhoTFRabU56UXROR0ppWXkxaE16aGtMVE5rTURZeVlUTmlPVFF5WkNJc0ltZGhjbTFwYmtkMWFXUWlPaUl3T1RsaE1tWTNaaTB5TnpWaExUUm1ORGt0WWpkaFpDMDJaRFJpTmpJMFpqRTFNMkVpZlE9PVwiLCBcImRpX2NsaWVudF9pZFwiOiBcIkdBUk1JTl9DT05ORUNUX01PQklMRV9BTkRST0lEX0RJXzIwMjVRMlwifSJ9
+import os
+import json
+import base64
+from datetime import date
+from garminconnect import Garmin
+import google.generativeai as genai
+tokens_data = json.loads(base64.b64decode(os.environ["GARMIN_TOKENS"]).decode("utf-8"))
+os.makedirs("./garmin_tokens", exist_ok=True)
+for fname, content in tokens_data.items():
+with open(f"./garmin_tokens/{fname}", "w", encoding="utf-8") as f:
+f.write(content)
+client = Garmin()
+client.login("./garmin_tokens")
+today = date.today().isoformat()
+stats = client.get_stats(today)
+sleep = client.get_sleep_data(today)
+steps = stats.get("totalSteps", 0)
+calories = stats.get("totalKilocalories", 0)
+body_battery = stats.get("bodyBatteryMostRecentValue", "不明")
+stress = stats.get("averageStressLevel", "不明")
+sleep_seconds = sleep.get("dailySleepDTO", {}).get("sleepTimeSeconds", 0)
+sleep_hours = round(sleep_seconds / 3600, 1) if sleep_seconds else 0
+genai.configure(api_key=os.environ["GEMINI_API_KEY"])
+model = genai.GenerativeModel("gemini-3.5-flash-lite")
+prompt = f"あなたはプロの健康管理トレーナーです。本日のGarminデータ（睡眠:{sleep_hours}時間, Body Battery:{body_battery}, ストレス:{stress}, 歩数:{steps}歩, 消費カロリー:{calories}kcal）をもとに、JSON形式のみで出力してください。余計な記号は含めないでください。フォーマット: {{"score": 80, "condition_summary": "20文字以内の体調一言評価", "exercise_advice": "80文字以内の運動・歩行アドバイス", "calorie_target": "60文字以内の推奨摂取カロリー目安と食事ポイント"}}"
+response = model.generate_content(prompt)
+ai_text = response.text.strip().replace("`", "").replace("json", "").strip()
+ai_data = json.loads(ai_text)
+output = {
+"updated_at": today,
+"steps": steps,
+"calories": calories,
+"body_battery": body_battery,
+"stress": stress,
+"sleep_hours": sleep_hours,
+"score": ai_data.get("score", 75),
+"condition_summary": ai_data.get("condition_summary", "データ取得完了"),
+"exercise_advice": ai_data.get("exercise_advice", "無理のない範囲でウォーキングを行いましょう。"),
+"calorie_target": ai_data.get("calorie_target", "バランスの良い食事を心がけましょう。")
+}
+with open("data.json", "w", encoding="utf-8") as f:
+json.dump(output, f, ensure_ascii=False, indent=2)
