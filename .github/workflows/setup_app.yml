@@ -8,20 +8,71 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Generate HTML safely
+      - name: Build clean index.html
         run: |
           python3 - << 'EOF'
-          import base64
-          # 画面データを安全に復元して保存
-          parts = [
-              "PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9ImphIj4KPGhlYWQ+CiAgPG1ldGEgY2hhcnNldD0iVVRGLTgiPgogIDxtZXRhIG5hbWU9InZpZXdwb3J0IiBjb250ZW50PSJ3aWR0aD1kZXZpY2Utd2lkdGgsIGluaXRpYWwtc2NhbGU9MS4wIj4KICA8bWV0YSBodHRwLWVxdWl2PSJDYWNoZS1Db250cm9sIiBjb250ZW50PSJuby1jYWNoZSwgbm8tc3RvcmUsIG11c3QtcmV2YWxpZGF0ZSI+CiAgPHRpdGxlPk15IEhlYWx0aCBBSTwvdGl0bGU+CiAgPHN0eWxlPgogICAgYm9keSB7IGZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmOyBiYWNrZ3JvdW5kOiAjZjJmNWY4OyBjb2xvcjogIzMzMzsgbWFyZ2luOiAwOyBwYWRkaW5nOiAyMHB4OyB9CiAgICAuY29udGFpbmVyIHsgbWF4LXdpZHRoOiA0ODBweDsgbWFyZ2luOiAwIGF1dG87IH0KICAgIC5oZWFkZXIgeyB0ZXh0LWFsaWduOiBjZW50ZXI7IG1hcmdpbi1ib3R0b206IDIwcHg7IH0KICAgIC5oZWFkZXIgaDEgeyBmb250LXNpemU6IDIycHg7IG1hcmdpbjogMDsgY29sb3I6ICMxYTIwMmM7IH0KICAgIC5kYXRlIHsgZm9udC1zaXplOiAxM3B4OyBjb2xvcjogIzcxODA5NjsgbWFyZ2luLXRvcDogNHB4OyB9CiAgICAuY2FyZCB7IGJhY2tncm91bmQ6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDE2cHg7IHBhZGRpbmc6IDIwcHg7IG1hcmdpbi1ib3R0b206IDE2cHg7IGJveC1zaGFkb3c6IDAgNHB4IDEycHggcmdiYSgwLDAsMCwwLjA1KTsgfQogICAgLnNjb3JlLWJveCB7IHRleHQtYWxpZ246IGNlbnRlcjsgYmFja2dyb3VuZDogbGluZWFyLWdyYWRpZW50KDEzNWRlZywgIzMxODJjZSwgIzM4YjJhYyk7IGNvbG9yOiAjZmZmOyB9CiAgICAuc2NvcmUtdmFsIHsgZm9udC1zaXplOiA0OHB4OyBmb250LXdlaWdodDogYm9sZDsgbWFyZ2luOiA0cHggMDsgfQogICAgLnN0ZXAtY2FyZCB7IGJvcmRlci1sZWZ0OiA2cHggc29saWQgIzMxODJjZTsgfQogICAgLnN0ZXAtaGVhZGVyIHsgZGlzcGxheTogZmxleDsganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuOyBhbGlnbi1pdGVtczogYmFzZWxpbmU7IG1hcmdpbi1ib3R0b206IDhweDsgfQogICAgLnN0ZXAtcmF0ZSB7IGZvbnQtc2l6ZTogMThweDsgZm9udC13ZWlnaHQ6IGJvbGQ7IGNvbG9yOiAjMzE4MmNlOyB9CiAgICAuc3RlcC1udW1zIHsgZm9udC1zaXplOiAyMnB4OyBmb250LXdlaWdodDogYm9sZDsgbWFyZ2luLWJvdHRvbTogMTBweDsgfQogICAgLnByb2dyZXNzLWJnIHsgd2lkdGg6IDEwMCU7IGhlaWdodDogMTJweDsgYmFja2dyb3VuZDogI2UyZThmMDsgYm9yZGVyLXJhZGl1czogNnB4OyBvdmVyZmxvdzogaGlkZGVuOyB9CiAgICAucHJvZ3Jlc3MtYmFyIHsgaGVpZ2h0OiAxMDAlOyBiYWNrZ3JvdW5kOiAjMzE4MmNlOyB3aWR0aDogMCU7IHRyYW5zaXRpb246IHdpZHRoIDAuNXM7IH0KICAgIC5hbGVydC1ib3ggeyBkaXNwbGF5OiBub25lOyBiYWNrZ3JvdW5kOiAjZmZmNWY1OyBib3JkZXI6IDJweCBzb2xpZCAjZTUzZTNlOyBjb2xvcjogI2M1MzAzMDsgcGFkZGluZzogMTJweDsgYm9yZGVyLXJhZGl1czogMTBweDsgbWFyZ2luLXRvcDogMTJweDsgZm9udC1zaXplOiAxNHB4OyBmb250LXdlaWdodDogYm9sZDsgbGluZS1oZWlnaHQ6IDEuNTsgfQogICAgLmdyaWQgeyBkaXNwbGF5OiBncmlkOyBncmlkLXRlbXBsYXRlLWNvbHVtbnM6IDFmciAxZnI7IGdhcDogMTJweDsgbWFyZ2luLWJvdHRvbTogMTZweDsgfQogICAgLnN0YXQtY2FyZCB7IGJhY2tncm91bmQ6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDE0cHg7IHBhZGRpbmc6IDE0cHg7IHRleHQtYWxpZ246IGNlbnRlcjsgYm94LXNoYWRvdzogMCAycHggOHB4IHJnYmEoMCwwLDAsMC4wNCk7IH0KICAgIC5zdGF0LXRpdGxlIHsgZm9udC1zaXplOiAxMnB4OyBjb2xvcjogIzcxODA5NjsgbWFyZ2luLWJvdHRvbTogNnB4OyB9CiAgICAuc3RhdC1udW0geyBmb250LXNpemU6IDE4cHg7IGZvbnQtd2VpZ2h0OiBib2xkOyBjb2xvcjogIzJkMzc0ODsgfQogICAgLmJwLWNhcmQgeyBncmlkLWNvbHVtbjogc3BhbiAyOyB9CiAgICAuYWR2aWNlLXRpdGxlIHsgZm9udC1zaXplOiAxNnB4OyBmb250LXdlaWdodDogYm9sZDsgY29sb3I6ICMyYjZjYjA7IG1hcmdpbi1ib3R0b206IDhweDsgfQogICAgLmFkdmljZS10ZXh0IHsgZm9udC1zaXplOiAxNHB4OyBsaW5lLWhlaWdodDogMS42OyBjb2xvcjogIzRhNTU2ODsgbWFyZ2luOiAwOyB9CiAgICAucmVsb2FkLWJ0biB7IGRpc3BsYXk6IGJsb2NrOyB3aWR0aDogMTAwJTsgcGFkZGluZzogMTRweDsgYmFja2dyb3VuZDogIzJiNmNiMDsgY29sb3I6ICNmZmY7IGJvcmRlcjogbm9uZTsgYm9yZGVyLXJhZGl1czogMTJweDsgZm9udC1zaXplOiAxNXB4OyBmb250LXdlaWdodDogYm9sZDsgY3Vyc29yOiBwb2ludGVyOyBtYXJnaW4tdG9wOiA4cHg7IH0KICA8L3N0eWxlPgo8L2hlYWQ+Cjxib2R5PgogIDxkaXYgY2xhc3M9ImNvbnRhaW5lciI+CiAgICA8ZGl2IGNsYXNzPSJoZWFkZXIiPgogICAgICAxaDE+5LuK5pel44Gu5YGl5bq344Kz44Oz44OH44Kj44K344On44OzPC9oMT4KICAgICAgPGRpdiBjbGFzcz0iZGF0ZSIgaWQ9InVwZGF0ZWQtYXQiPuODg+ODvOOCv+iqreOBv+i+vOOBv+S4rS4uLjwvZGl2PgogICAgPC9kaXY+CiAgICA8ZGl2IGNsYXNzPSJjYXJkIHNjb3JlLWJveCI+CiAgICAgIDxkaXY+QUnkvZPokI/jgrnjgrPjgqI8L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0ic2NvcmUtdmFsIiBpZD0ic2NvcmUiPi0tPC9kaXY+CiAgICAgIDxkaXYgaWQ9ImNvbmRpdGlvbi1zdW1tYXJ5Ij7jg4fjg7zjgr/jgpLlj5blvpflj5fplovkuK08L2Rpdj4KICAgIDwvZGl2PgogICAgPGRpdiBjbGFzcz0iY2FyZCBzdGVwLWNhcmQiIGlkPSJzdGVwLWNhcmQiPgogICAgICA8ZGl2IGNsYXNzPSJzdGVwLWhlYWRlciI+CiAgICAgICAgPHNwYW4gc3R5bGU9ImZvbnQtd2VpZ2h0OmJvbGQ7Ij7wn5q2IOS7iuOBruaZqeS9ou+8iOODquODj+ODk+ODqunrn5DvvIk8L3NwYW4+CiAgICAgICAgPHNwYW4gY2xhc3M9InN0ZXAtcmF0ZSIgaWQ9InN0ZXAtcmF0ZSI+LS0lPC9zcGFuPgogICAgICA8L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0ic3RlcC1udW1zIj48c3BhbiBpZD0ic3RlcHMiPi0tPC9zcGFuPiDmrYkgPHNwYW4gc3R5bGU9ImZvbnQtc2l6ZToxNHB4O2NvbG9yOiM3MTgwOTY7Zm9udC13ZWlnaHQ6bm9ybWFsOyI+LyDnm67mqJkgPHNwYW4gaWQ9InN0ZXAtZ29hbCI+MSwwMDA8L3NwYW4+IOatqTwvc3Bhbj48L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0icHJvZ3Jlc3MtYmciPjxkaXYgY2xhc3M9InByb2dyZXNzLWJhciIgaWQ9InByb2dyZXNzLWJhciI+PC9kaXY+PC9kaXY+CiAgICAgIDxkaXYgY2xhc3M9ImFsZXJ0LWJveCIgaWQ9InN0ZXAtYWxlcnQiPjwvZGl2PgogICAgPC9kaXY+CiAgICA8ZGl2IGNsYXNzPSJncmlkIj4KICAgICAgPGRpdiBjbGFzcz0ic3RhdC1jYXJkIGJwLWNhcmQiPjxkaXYgY2xhc3M9InN0YXQtdGl0bGUiPvCfqbrjgIDooYDljaHjg7zojojlhbI8L2Rpdj48ZGl2IGNsYXNzPSJzdGF0LW51bSIgaWQ9ImJwIj4tLSAvIC0tIG1tSGc8L2Rpdj48L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0ic3RhdC1jYXJkIj48ZGl2IGNsYXNzPSJzdGF0LXRpdGxlIj7wn5i0IOedoeecvOazpOmWozwvZGl2PjxkaXYgY2xhc3M9InN0YXQtbnVtIiBpZD0ic2xlZXAiPi0tIOaZgumWkzwvZGl2PjwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJzdGF0LWNhcmQiPjxkaXYgY2xhc3M9InN0YXQtdGl0bGUiPvCflIggQm9keSBCYXR0ZXJ5PC9kaXY+PGRpdiBjbGFzcz0ic3RhdC1udW0iIGlkPSJiYiI+LS08L2Rpdj48L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0ic3RhdC1jYXJkIj48ZGl2IGNsYXNzPSJzdGF0LXRpdGxlIj7wn5SlIOa2iOiyv+OCq+ODreODquODvDwvZGl2PjxkaXYgY2xhc3M9InN0YXQtbnVtIiBpZD0iY2Fsb3JpZXMiPi0tIGtjYWw8L2Rpdj48L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0ic3RhdC1jYXJkIj48ZGl2IGNsYXNzPSJzdGF0LXRpdGxlIj7imqEg44K544OI44Os44K5PC9kaXY+PGRpdiBjbGFzcz0ic3RhdC1udW0iIGlkPSJzdHJlc3MiPi0tPC9kaXY+PC9kaXY+CiAgICA8L2Rpdj4KICAgIDxkaXYgY2xhc3M9ImNhcmQiPjxkaXYgY2xhc3M9ImFkdmljZS10aXRsZSI+8J+PgyDogqHploLnr4Djg6rjgrHjgrLjg6rjgod9u+WLleOCouODieODkOOCpOOCuTwvZGl2PjxwIGNsYXNzPSJhZHZpY2UtdGV4dCIgaWQ9ImV4ZXJjaXNlLWFkdmljZSI+6Kqt44G/6L6844G/5LitLi4uPC9wPjwvZGl2PgogICAgPGRpdiBjbGFzcz0iY2FyZCI+PGRpdiBjbGFzcz0iYWR2aWNlLXRpdGxlIj7wn6WXIOebruaomeaQguWPluOCq+ODreODquODvOODu+mjn+S6izwvZGl2PjxwIGNsYXNzPSJhZHZpY2UtdGV4dCIgaWQ9ImNhbG9yaWUtdGFyZ2V0Ij7oqq3jgb/ovrnjgb/kuK0uLi48L3A+PC9kaXY+CiAgICA8YnV0dG9uIGNsYXNzPSJyZWxvYWQtYnRuIiBpZD0icmVsb2FkLWJ0biIgb25jbGljaz0iZm9yY2VSZWxvYWQoKSI+8J+UhCDmnIDmlrDjg4fjg7zjgr/jgavlvLfliLblho3oqq3jgb/ovrnjgb88L2J1dHRvbj4KICA8L2Rpdj4KICA8c2NyaXB0PgogICAgZmV0Y2goJ2RhdGEuanNvbj9ub2NhY2hlPScgKyBEYXRlLm5vdygpLCB7IGNhY2hlOiAnbm8tc3RvcmUnIH0pCiAgICAgIC50aGVuKHJlcyA9PiByZXMuanNvbigpKQogICAgICAudGhlbihkYXRhID0+IHsKICAgICAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgndXBkYXRlZC1hdCcpLmlubmVyVGV4dCA9ICfmnIDntYLmm7TmlrA6ICcgKyBkYXRhLnVwZGF0ZWRfYXQ7CiAgICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3Njb3JlJykuaW5uZXJUZXh0ID0gZGF0YS5zY29yZSArICfngrk7CiAgICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2NvbmRpdGlvbi1zdW1tYXJ5JykuaW5uZXJUZXh0ID0gZGF0YS5jb25kaXRpb25fc3VtbWFyeTsKICAgICAgICBjb25zdCBzdGVwcyA9IGRhdGEuc3RlcHMgfHwgMDsKICAgICAgICBjb25zdCBnb2FsID0gZGF0YS5zdGVwX2dvYWwgfHwgMTAwMDsKICAgICAgICBjb25zdCByYXRlID0gTWF0aC5yb3VuZCgoc3RlcHMgLyBnb2FsKSAqIDEwMCk7CiAgICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3N0ZXBzJykuaW5uZXJUZXh0ID0gc3RlcHMudG9Mb2NhbGVTdHJpbmcoKTsKICAgICAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnc3RlcC1nb2FsJykuaW5uZXJUZXh0ID0gZ29hbC50b0xvY2FsZVN0cmluZygpOwogICAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdzdGVwLXJhdGUnKS5pbm5lclRleHQgPSAn6YGU5oiQ546HICcgKyByYXRlICsgJyUnOwogICAgICAgIGNvbnN0IGJhciA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdwcm9ncmVzcy1iYXInKTsKICAgICAgICBiYXIuc3R5bGUud2lkdGggPSBNYXRoLm1pbihyYXRlLCAxMDApICsgJyUnOwogICAgICAgIGNvbnN0IGFsZXJ0Qm94ID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3N0ZXAtYWxlcnQnKTsKICAgICAgICBjb25zdCBzdGVwQ2FyZCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdzdGVwLWNhcmQnKTsKICAgICAgICBjb25zdCBzdGVwUmF0ZSA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdzdGVwLXJhdGUnKTsKICAgICAgICBpZiAoc3RlcHMgPiBnb2FsKSB7CiAgICAgICAgICBjb25zdCBvdmVyID0gc3RlcHMgLSBnb2FsOwogICAgICAgICAgYWxlcnRCb3guc3R5bGUuZGlzcGxheSA9ICdibG9jayc7CiAgICAgICAgICBhbGVydEJveC5pbm5lclRleHQgPSAn4pqg77iPIOm7moaZ44Kq44O844OQ44O86K2m5ZGK77ya5LiK6ZmQ44KI44KKICcgKyBvdmVyLnRvTG9jYWxlU3RyaW5nKCkgKyAnIOatqeWkmuOBj+atqeOBhOOBpuOBhOOBvuOBme+8geiCoemWgummquOBuOOBruiygOaLheOCkumYsuOBkOOBn+OCgeOAgeS7iuaXpeOBr+OBk+OCjOS7peS4iuOBruatqeihjOOCkuaOp+OBiOOBpuWuiemdnOOBq+OBl+OBpuOBj+OBoOOBleOBhOOAgg==\x27OwogICAgICAgICAgYmFyLnN0eWxlLmJhY2tncm91bmQgPSAnI2U1M2UzZSc7CiAgICAgICAgICBzdGVwQ2FyZC5zdHlsZS5ib3JkZXJMZWZ0Q29sb3IgPSAnI2U1M2UzZSc7CiAgICAgICAgICBzdGVwUmF0ZS5zdHlsZS5jb2xvciA9ICcjZTUzZTNlJzsKICAgICAgICB9CiAgICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2JwJykuaW5uZXJUZXh0ID0gZGF0YS5ibG9vZF9wcmVzc3VyZSB8fCAn6KiY6Yyy44Gq44GXJzsKICAgICAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnc2xlZXAnKS5pbm5lclRleHQgPSBkYXRhLnNsZWVwX2hvdXJzICsgJyDmmYLplpMnOwogICAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdiYicpLmlubmVyVGV4dCA9IGRhdGEuYm9keV9iYXR0ZXJ5OwogICAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdjYWxvcmllcycpLmlubmVyVGV4dCA9IGRhdGEuY2Fsb3JpZXMudG9Mb2NhbGVTdHJpbmcoKSArICcga2NhbCc7CiAgICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3N0cmVzcycpLmlubmVyVGV4dCA9IGRhdGEuc3RyZXNzOwogICAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdleGVyY2lzZS1hZHZpY2UnKS5pbm5lclRleHQgPSBkYXRhLmV4ZXJjaXNlX2FkdmljZTsKICAgICAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChJ2NhbG9yaWUtdGFyZ2V0JykuaW5uZXJUZXh0ID0gZGF0YS5jYWxvcmllX3RhcmdldDsKICAgICAgfSk7CiAgICBmdW5jdGlvbiBmb3JjZVJlbG9hZCgpIHsKICAgICAgY29uc3QgdXJsID0gbmV3IFVSTC window.location.href);CiAgICAgIHVybC5zZWFyY2hQYXJhbXMuc2V0KCd2JywgRGF0ZS5ub3coKSk7CiAgICAgIHdpbmRvdy5sb2NhdGlvbi5yZXBsYWNlKHVybC50b1N0cmluZygpKTsKICAgIH0KICA8L3NjcmlwdD4KPC9ib2R5Pgo8L2h0bWw+"
+          lines = [
+              '<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">',
+              '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
+              '<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">',
+              '<title>My Health AI</title><style>',
+              'body{font-family:sans-serif;background:#f2f5f8;color:#333;margin:0;padding:20px}',
+              '.box{max-width:480px;margin:0 auto}',
+              '.card{background:#fff;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}',
+              '.top{text-align:center;background:linear-gradient(135deg,#3182ce,#38b2ac);color:#fff}',
+              '.big{font-size:42px;font-weight:bold;margin:4px 0}',
+              '.bar-bg{width:100%;height:12px;background:#e2e8f0;border-radius:6px;overflow:hidden;margin-top:8px}',
+              '.bar{height:100%;background:#3182ce;width:0%;transition:.4s}',
+              '.warn{display:none;background:#fff5f5;border:2px solid #e53e3e;color:#c53030;padding:10px;border-radius:8px;margin-top:10px;font-weight:bold;font-size:14px}',
+              '.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}',
+              '.item{background:#fff;border-radius:12px;padding:12px;text-align:center}',
+              '.lbl{font-size:12px;color:#718096}.val{font-size:17px;font-weight:bold;margin-top:4px}',
+              '.btn{width:100%;padding:14px;background:#2b6cb0;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:bold}',
+              '</style></head><body><div class="box">',
+              '<div style="text-align:center;margin-bottom:14px"><h2 style="margin:0">今日の健康コンディション</h2><div id="dt" style="font-size:13px;color:#718096">読込中...</div></div>',
+              '<div class="card top"><div>AI体調スコア</div><div class="big" id="sc">--</div><div id="sm">取得中</div></div>',
+              '<div class="card" id="scard" style="border-left:6px solid #3182ce">',
+              '<div style="display:flex;justify-content:space-between;font-weight:bold"><span>🚶 歩数（リハビリ）</span><span id="rt" style="color:#3182ce">--%</span></div>',
+              '<div style="font-size:20px;font-weight:bold;margin-top:6px"><span id="st">--</span> 歩 <span style="font-size:13px;color:#718096">/ 目標 <span id="gl">1,000</span> 歩</span></div>',
+              '<div class="bar-bg"><div class="bar" id="bar"></div></div>',
+              '<div class="warn" id="al"></div></div>',
+              '<div class="grid">',
+              '<div class="item" style="grid-column:span 2"><div class="lbl">🩺 血圧・脈拍</div><div class="val" id="bp">--</div></div>',
+              '<div class="item"><div class="lbl">😴 睡眠</div><div class="val" id="sl">--</div></div>',
+              '<div class="item"><div class="lbl">🔋 Body Battery</div><div class="val" id="bb">--</div></div>',
+              '<div class="item"><div class="lbl">🔥 消費カロリー</div><div class="val" id="ca">--</div></div>',
+              '<div class="item"><div class="lbl">⚡ ストレス</div><div class="val" id="sr">--</div></div>',
+              '</div>',
+              '<div class="card"><div style="font-weight:bold;color:#2b6cb0;margin-bottom:6px">🏃 リハビリ・歩行アドバイス</div><div id="ex" style="font-size:14px;line-height:1.5">--</div></div>',
+              '<div class="card"><div style="font-weight:bold;color:#2b6cb0;margin-bottom:6px">🥗 目標摂取カロリー・食事</div><div id="fo" style="font-size:14px;line-height:1.5">--</div></div>',
+              '<button class="btn" onclick="location.replace(location.pathname+\x27?v=\x27+Date.now())">🔄 最新データに強制再読み込み</button>',
+              '</div><script>',
+              'fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{',
+              'document.getElementById("dt").innerText="最終更新: "+d.updated_at;',
+              'document.getElementById("sc").innerText=d.score+"点";',
+              'document.getElementById("sm").innerText=d.condition_summary;',
+              'const s=d.steps||0,g=d.step_goal||1000,rt=Math.round(s/g*100);',
+              'document.getElementById("st").innerText=s.toLocaleString();',
+              'document.getElementById("gl").innerText=g.toLocaleString();',
+              'document.getElementById("rt").innerText="達成率 "+rt+"%";',
+              'const bar=document.getElementById("bar");bar.style.width=Math.min(rt,100)+"%";',
+              'if(s>g){const al=document.getElementById("al");al.style.display="block";al.innerText="⚠️ 目標オーバー警告：上限より "+(s-g).toLocaleString()+" 歩多く歩いています！股関節への負担を防ぐため安静にしてください。";bar.style.background="#e53e3e";document.getElementById("scard").style.borderLeftColor="#e53e3e";document.getElementById("rt").style.color="#e53e3e";}',
+              'document.getElementById("bp").innerText=d.blood_pressure||"記録なし";',
+              'document.getElementById("sl").innerText=d.sleep_hours+" 時間";',
+              'document.getElementById("bb").innerText=d.body_battery;',
+              'document.getElementById("ca").innerText=d.calories.toLocaleString()+" kcal";',
+              'document.getElementById("sr").innerText=d.stress;',
+              'document.getElementById("ex").innerText=d.exercise_advice;',
+              'document.getElementById("fo").innerText=d.calorie_target;',
+              '});</script></body></html>'
           ]
-          html = base64.b64decode("".join(parts)).decode("utf-8", errors="ignore")
           with open("index.html", "w", encoding="utf-8") as f:
-              f.write(html)
+              f.write("\n".join(lines))
           EOF
-      - name: Commit updated HTML
+      - name: Commit HTML
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add index.html
+          git commit -m "Build clean index.html" || exit 0
+          git push
