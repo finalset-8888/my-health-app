@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-08",
-  "steps": 1567,
-  "calories": 2355.0,
-  "body_battery": 18,
-  "stress": 42,
-  "sleep_hours": 6.2,
-  "score": 35,
-  "condition_summary": "睡眠不足と疲労蓄積で深刻な休息が必要",
-  "exercise_advice": "Body Batteryが極めて低いため、本日の激しい運動は厳禁です。軽いストレッチや散歩程度に留め、早めの就寝を心がけましょう。",
-  "calorie_target": "2,000〜2,200 kcal。消化に良い温かい食事を摂り、疲労回復を促すタンパク質とビタミンB群を意識しましょう。"
+  "updated_at": "2026-12-21",
+  "steps": null,
+  "calories": null,
+  "body_battery": null,
+  "stress": null,
+  "sleep_hours": 0,
+  "score": 10,
+  "condition_summary": "睡眠データ未計測で疲労不明",
+  "exercise_advice": "無理のない範囲で軽いストレッチを行い、体調を最優先に過ごしましょう。",
+  "calorie_target": "栄養バランスの良い食事を心がけ、過不足なくエネルギーを補給してください。"
 }
