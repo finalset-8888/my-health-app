@@ -3,7 +3,7 @@ from datetime import date
 from garminconnect import Garmin
 import google.generativeai as genai
 
-STEP_GOAL = 1000
+STEP_GOAL = 2500
 
 tokens_data = json.loads(base64.b64decode(os.environ["GARMIN_TOKENS"]).decode("utf-8"))
 os.makedirs("./garmin_tokens", exist_ok=True)
