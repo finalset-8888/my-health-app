@@ -8,59 +8,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Add Remote Trigger Button
+      - name: Fix Remote Trigger URL
         run: |
           python3 - << 'EOF'
           with open("index.html", "r", encoding="utf-8") as f:
               html = f.read()
 
-          old_btn = '<button class="btn" onclick="location.replace(location.pathname+\'?v=\'+Date.now())">🔄 最新データに強制再読み込み</button>'
-          new_btn = (
-              '<button class="btn" id="syncBtn" onclick="syncGarmin()">🔄 Garminから最新データを取得（約45秒）</button>'
-              '<button class="btn" style="background:#718096;margin-top:8px" onclick="location.replace(location.pathname+\'?v=\'+Date.now())">画面のみ再読み込み</button>'
-          )
+          old_url = 'fetch("https://github.com"'
+          new_url = 'fetch("https://github.com"'
+          html = html.replace(old_url, new_url)
 
-          js_add = """
-          function syncGarmin(){
-            let pat = localStorage.getItem("gh_pat");
-            if(!pat){
-              pat = prompt("初回のみGitHubの許可証(ghp_...)を入力してください:");
-              if(!pat) return;
-              localStorage.setItem("gh_pat", pat.trim());
-            }
-            const btn = document.getElementById("syncBtn");
-            btn.disabled = true;
-            btn.innerText = "⏳ Garminサーバーへ取得要求を送信中...";
-            fetch("https://github.com", {
-              method: "POST",
-              headers: {
-                "Authorization": "Bearer " + pat,
-                "Accept": "application/vnd.github+json"
-              },
-              body: JSON.stringify({ ref: "main" })
-            }).then(res => {
-              if(res.status === 204){
-                let sec = 45;
-                const timer = setInterval(() => {
-                  btn.innerText = "⏳ Garminデータ更新中... あと " + sec + " 秒";
-                  sec--;
-                  if(sec < 0){
-                    clearInterval(timer);
-                    location.replace(location.pathname + "?v=" + Date.now());
-                  }
-                }, 1000);
-              } else {
-                localStorage.removeItem("gh_pat");
-                alert("認証エラー(ステータス:" + res.status + ")。再度ボタンを押して正しいトークンを入力してください。");
-                btn.disabled = false;
-                btn.innerText = "🔄 Garminから最新データを取得（約45秒）";
-              }
-            });
-          }
-          </script>
-          """
-
-          html = html.replace(old_btn, new_btn).replace("</script>", js_add)
           with open("index.html", "w", encoding="utf-8") as f:
               f.write(html)
           EOF
@@ -69,5 +26,5 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add index.html
-          git commit -m "Add direct Garmin sync button" || exit 0
+          git commit -m "Fix GitHub API dispatch URL" || exit 0
           git push
