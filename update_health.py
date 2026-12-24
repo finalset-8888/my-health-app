@@ -67,3 +67,7 @@ output = {
 
 with open("data.json", "w", encoding="utf-8") as f:
     json.dump(output, f, ensure_ascii=False, indent=2)
+if hasattr(client, "garth"):
+    client.garth.dump("./garmin_tokens")
+elif hasattr(client, "client") and hasattr(client.client, "dump"):
+    client.client.dump("./garmin_tokens")
