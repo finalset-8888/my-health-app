@@ -18,6 +18,23 @@ jobs:
           GARMIN_TOKENS: ${{ secrets.GARMIN_TOKENS }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python update_health.py
+      - name: Save refreshed Garmin tokens
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          python3 - << 'EOF'
+          import os, json, base64
+          data = {}
+          for fname in os.listdir("./garmin_tokens"):
+              fpath = os.path.join("./garmin_tokens", fname)
+              if os.path.isfile(fpath):
+                  with open(fpath, "r", encoding="utf-8") as f:
+                      data[fname] = f.read()
+          with open("new_tokens.txt", "w") as f:
+              f.write(base64.b64encode(json.dumps(data).encode("utf-8")).decode("utf-8"))
+          EOF
+          gh secret set GARMIN_TOKENS < new_tokens.txt
+          rm -f new_tokens.txt
       - run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
