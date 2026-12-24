@@ -8,19 +8,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Set Exact GitHub API URL
+      - name: Fix API Domain to https://github.com
         env:
           REPO_NAME: ${{ github.repository }}
         run: |
           python3 - << 'EOF'
-          import os
+          import os, re
           repo = os.environ["REPO_NAME"]
-          api_url = f"https://github.com{repo}/actions/workflows/daily.yml/dispatches"
+          correct_url = f"https://github.com{repo}/actions/workflows/daily.yml/dispatches"
 
           with open("index.html", "r", encoding="utf-8") as f:
               html = f.read()
 
-          html = html.replace('fetch("https://github.com"', f'fetch("{api_url}"')
+          # どんなURLになっていても正しい https://github.com に一括置換
+          html = re.sub(r'fetch\("https://[^"]+"', f'fetch("{correct_url}"', html)
 
           with open("index.html", "w", encoding="utf-8") as f:
               f.write(html)
@@ -30,5 +31,5 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add index.html
-          git commit -m "Update to exact GitHub API endpoint" || exit 0
+          git commit -m "Use https://github.com endpoint" || exit 0
           git push
