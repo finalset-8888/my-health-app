@@ -8,71 +8,66 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build clean index.html
+      - name: Add Remote Trigger Button
         run: |
           python3 - << 'EOF'
-          lines = [
-              '<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">',
-              '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
-              '<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">',
-              '<title>My Health AI</title><style>',
-              'body{font-family:sans-serif;background:#f2f5f8;color:#333;margin:0;padding:20px}',
-              '.box{max-width:480px;margin:0 auto}',
-              '.card{background:#fff;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}',
-              '.top{text-align:center;background:linear-gradient(135deg,#3182ce,#38b2ac);color:#fff}',
-              '.big{font-size:42px;font-weight:bold;margin:4px 0}',
-              '.bar-bg{width:100%;height:12px;background:#e2e8f0;border-radius:6px;overflow:hidden;margin-top:8px}',
-              '.bar{height:100%;background:#3182ce;width:0%;transition:.4s}',
-              '.warn{display:none;background:#fff5f5;border:2px solid #e53e3e;color:#c53030;padding:10px;border-radius:8px;margin-top:10px;font-weight:bold;font-size:14px}',
-              '.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}',
-              '.item{background:#fff;border-radius:12px;padding:12px;text-align:center}',
-              '.lbl{font-size:12px;color:#718096}.val{font-size:17px;font-weight:bold;margin-top:4px}',
-              '.btn{width:100%;padding:14px;background:#2b6cb0;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:bold}',
-              '</style></head><body><div class="box">',
-              '<div style="text-align:center;margin-bottom:14px"><h2 style="margin:0">今日の健康コンディション</h2><div id="dt" style="font-size:13px;color:#718096">読込中...</div></div>',
-              '<div class="card top"><div>AI体調スコア</div><div class="big" id="sc">--</div><div id="sm">取得中</div></div>',
-              '<div class="card" id="scard" style="border-left:6px solid #3182ce">',
-              '<div style="display:flex;justify-content:space-between;font-weight:bold"><span>🚶 歩数（リハビリ）</span><span id="rt" style="color:#3182ce">--%</span></div>',
-              '<div style="font-size:20px;font-weight:bold;margin-top:6px"><span id="st">--</span> 歩 <span style="font-size:13px;color:#718096">/ 目標 <span id="gl">1,000</span> 歩</span></div>',
-              '<div class="bar-bg"><div class="bar" id="bar"></div></div>',
-              '<div class="warn" id="al"></div></div>',
-              '<div class="grid">',
-              '<div class="item" style="grid-column:span 2"><div class="lbl">🩺 血圧・脈拍</div><div class="val" id="bp">--</div></div>',
-              '<div class="item"><div class="lbl">😴 睡眠</div><div class="val" id="sl">--</div></div>',
-              '<div class="item"><div class="lbl">🔋 Body Battery</div><div class="val" id="bb">--</div></div>',
-              '<div class="item"><div class="lbl">🔥 消費カロリー</div><div class="val" id="ca">--</div></div>',
-              '<div class="item"><div class="lbl">⚡ ストレス</div><div class="val" id="sr">--</div></div>',
-              '</div>',
-              '<div class="card"><div style="font-weight:bold;color:#2b6cb0;margin-bottom:6px">🏃 リハビリ・歩行アドバイス</div><div id="ex" style="font-size:14px;line-height:1.5">--</div></div>',
-              '<div class="card"><div style="font-weight:bold;color:#2b6cb0;margin-bottom:6px">🥗 目標摂取カロリー・食事</div><div id="fo" style="font-size:14px;line-height:1.5">--</div></div>',
-              '<button class="btn" onclick="location.replace(location.pathname+\x27?v=\x27+Date.now())">🔄 最新データに強制再読み込み</button>',
-              '</div><script>',
-              'fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{',
-              'document.getElementById("dt").innerText="最終更新: "+d.updated_at;',
-              'document.getElementById("sc").innerText=d.score+"点";',
-              'document.getElementById("sm").innerText=d.condition_summary;',
-              'const s=d.steps||0,g=d.step_goal||1000,rt=Math.round(s/g*100);',
-              'document.getElementById("st").innerText=s.toLocaleString();',
-              'document.getElementById("gl").innerText=g.toLocaleString();',
-              'document.getElementById("rt").innerText="達成率 "+rt+"%";',
-              'const bar=document.getElementById("bar");bar.style.width=Math.min(rt,100)+"%";',
-              'if(s>g){const al=document.getElementById("al");al.style.display="block";al.innerText="⚠️ 目標オーバー警告：上限より "+(s-g).toLocaleString()+" 歩多く歩いています！股関節への負担を防ぐため安静にしてください。";bar.style.background="#e53e3e";document.getElementById("scard").style.borderLeftColor="#e53e3e";document.getElementById("rt").style.color="#e53e3e";}',
-              'document.getElementById("bp").innerText=d.blood_pressure||"記録なし";',
-              'document.getElementById("sl").innerText=d.sleep_hours+" 時間";',
-              'document.getElementById("bb").innerText=d.body_battery;',
-              'document.getElementById("ca").innerText=d.calories.toLocaleString()+" kcal";',
-              'document.getElementById("sr").innerText=d.stress;',
-              'document.getElementById("ex").innerText=d.exercise_advice;',
-              'document.getElementById("fo").innerText=d.calorie_target;',
-              '});</script></body></html>'
-          ]
+          with open("index.html", "r", encoding="utf-8") as f:
+              html = f.read()
+
+          old_btn = '<button class="btn" onclick="location.replace(location.pathname+\'?v=\'+Date.now())">🔄 最新データに強制再読み込み</button>'
+          new_btn = (
+              '<button class="btn" id="syncBtn" onclick="syncGarmin()">🔄 Garminから最新データを取得（約45秒）</button>'
+              '<button class="btn" style="background:#718096;margin-top:8px" onclick="location.replace(location.pathname+\'?v=\'+Date.now())">画面のみ再読み込み</button>'
+          )
+
+          js_add = """
+          function syncGarmin(){
+            let pat = localStorage.getItem("gh_pat");
+            if(!pat){
+              pat = prompt("初回のみGitHubの許可証(ghp_...)を入力してください:");
+              if(!pat) return;
+              localStorage.setItem("gh_pat", pat.trim());
+            }
+            const btn = document.getElementById("syncBtn");
+            btn.disabled = true;
+            btn.innerText = "⏳ Garminサーバーへ取得要求を送信中...";
+            fetch("https://github.com", {
+              method: "POST",
+              headers: {
+                "Authorization": "Bearer " + pat,
+                "Accept": "application/vnd.github+json"
+              },
+              body: JSON.stringify({ ref: "main" })
+            }).then(res => {
+              if(res.status === 204){
+                let sec = 45;
+                const timer = setInterval(() => {
+                  btn.innerText = "⏳ Garminデータ更新中... あと " + sec + " 秒";
+                  sec--;
+                  if(sec < 0){
+                    clearInterval(timer);
+                    location.replace(location.pathname + "?v=" + Date.now());
+                  }
+                }, 1000);
+              } else {
+                localStorage.removeItem("gh_pat");
+                alert("認証エラー(ステータス:" + res.status + ")。再度ボタンを押して正しいトークンを入力してください。");
+                btn.disabled = false;
+                btn.innerText = "🔄 Garminから最新データを取得（約45秒）";
+              }
+            });
+          }
+          </script>
+          """
+
+          html = html.replace(old_btn, new_btn).replace("</script>", js_add)
           with open("index.html", "w", encoding="utf-8") as f:
-              f.write("\n".join(lines))
+              f.write(html)
           EOF
       - name: Commit HTML
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add index.html
-          git commit -m "Build clean index.html" || exit 0
+          git commit -m "Add direct Garmin sync button" || exit 0
           git push
