@@ -8,15 +8,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fix Remote Trigger URL
+      - name: Set Exact GitHub API URL
+        env:
+          REPO_NAME: ${{ github.repository }}
         run: |
           python3 - << 'EOF'
+          import os
+          repo = os.environ["REPO_NAME"]
+          api_url = f"https://github.com{repo}/actions/workflows/daily.yml/dispatches"
+
           with open("index.html", "r", encoding="utf-8") as f:
               html = f.read()
 
-          old_url = 'fetch("https://github.com"'
-          new_url = 'fetch("https://github.com"'
-          html = html.replace(old_url, new_url)
+          html = html.replace('fetch("https://github.com"', f'fetch("{api_url}"')
 
           with open("index.html", "w", encoding="utf-8") as f:
               f.write(html)
@@ -26,5 +30,5 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add index.html
-          git commit -m "Fix GitHub API dispatch URL" || exit 0
+          git commit -m "Update to exact GitHub API endpoint" || exit 0
           git push
