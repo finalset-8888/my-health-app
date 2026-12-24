@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-21",
-  "steps": 1727,
+  "updated_at": "2026-12-24",
+  "steps": 81,
   "step_goal": 1000,
   "blood_pressure": "記録なし",
-  "calories": 2265.0,
-  "body_battery": 7,
-  "stress": 58,
-  "sleep_hours": 0,
-  "score": 25,
-  "condition_summary": "極度の疲労と睡眠不足",
-  "exercise_advice": "本日の歩数が上限を超えているため、歩行訓練は中止し足首の運動のみ行ってください。",
-  "calorie_target": "術後回復と安静を考慮し、バランス良く約1800kcalを目安に栄養を摂りましょう。"
+  "calories": 674.0,
+  "body_battery": 32,
+  "stress": 30,
+  "sleep_hours": 6.8,
+  "score": 45,
+  "condition_summary": "術後回復期で疲労蓄積気味",
+  "exercise_advice": "本日は歩行81歩と控えめです。室内での足首の曲げ伸ばしや深呼吸など、股関節に負担のない軽めの運動に留めましょう。",
+  "calorie_target": "消費カロリーは674kcalです。傷の治りと筋力回復のため、タンパク質を意識したバランスの良い食事を心がけましょう。"
 }
