@@ -3,12 +3,12 @@
   "steps": 257,
   "step_goal": 2500,
   "blood_pressure": "記録なし",
-  "calories": 1049.0,
+  "calories": 1055.0,
   "body_battery": 20,
   "stress": 38,
   "sleep_hours": 6.8,
-  "score": 55,
-  "condition_summary": "エネルギー不足の低調な状態",
-  "exercise_advice": "術後すぐのため無理は禁物です。室内での足首の曲げ伸ばし程度にし、歩数は上限内ですが今日は安静を優先しましょう。",
-  "calorie_target": "回復を促すため、低活動でも代謝に必要なタンパク質とビタミンを意識したバランスの良い食事を心がけましょう。"
+  "score": 60,
+  "condition_summary": "疲労蓄積と睡眠不足気味",
+  "exercise_advice": "術後すぐのため無理は禁物です。室内での足首の曲げ伸ばし程度にし、歩行は上限内でも体調優先で休みましょう。",
+  "calorie_target": "活動量が少ないため腹八分目を意識し、回復を促すタンパク質とビタミンをバランスよく摂りましょう。"
 }
