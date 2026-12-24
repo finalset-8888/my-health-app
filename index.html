@@ -61,7 +61,7 @@ function syncGarmin(){
   const btn = document.getElementById("syncBtn");
   btn.disabled = true;
   btn.innerText = "⏳ Garminサーバーへ取得要求を送信中...";
-  fetch("https://github.com", {
+  fetch("https://github.comfinalset-8888/my-health-app/actions/workflows/daily.yml/dispatches", {
     method: "POST",
     headers: {
       "Authorization": "Bearer " + pat,
