@@ -31,7 +31,7 @@ body{font-family:sans-serif;background:#f2f5f8;color:#333;margin:0;padding:20px}
 </div>
 <div class="card"><div style="font-weight:bold;color:#2b6cb0;margin-bottom:6px">🏃 リハビリ・歩行アドバイス</div><div id="ex" style="font-size:14px;line-height:1.5">--</div></div>
 <div class="card"><div style="font-weight:bold;color:#2b6cb0;margin-bottom:6px">🥗 目標摂取カロリー・食事</div><div id="fo" style="font-size:14px;line-height:1.5">--</div></div>
-<button class="btn" onclick="location.replace(location.pathname+'?v='+Date.now())">🔄 最新データに強制再読み込み</button>
+<button class="btn" id="syncBtn" onclick="syncGarmin()">🔄 Garminから最新データを取得（約45秒）</button><button class="btn" style="background:#718096;margin-top:8px" onclick="location.replace(location.pathname+'?v='+Date.now())">画面のみ再読み込み</button>
 </div><script>
 fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
 document.getElementById("dt").innerText="最終更新: "+d.updated_at;
@@ -50,4 +50,42 @@ document.getElementById("ca").innerText=d.calories.toLocaleString()+" kcal";
 document.getElementById("sr").innerText=d.stress;
 document.getElementById("ex").innerText=d.exercise_advice;
 document.getElementById("fo").innerText=d.calorie_target;
-});</script></body></html>
+});
+function syncGarmin(){
+  let pat = localStorage.getItem("gh_pat");
+  if(!pat){
+    pat = prompt("初回のみGitHubの許可証(ghp_...)を入力してください:");
+    if(!pat) return;
+    localStorage.setItem("gh_pat", pat.trim());
+  }
+  const btn = document.getElementById("syncBtn");
+  btn.disabled = true;
+  btn.innerText = "⏳ Garminサーバーへ取得要求を送信中...";
+  fetch("https://github.com", {
+    method: "POST",
+    headers: {
+      "Authorization": "Bearer " + pat,
+      "Accept": "application/vnd.github+json"
+    },
+    body: JSON.stringify({ ref: "main" })
+  }).then(res => {
+    if(res.status === 204){
+      let sec = 45;
+      const timer = setInterval(() => {
+        btn.innerText = "⏳ Garminデータ更新中... あと " + sec + " 秒";
+        sec--;
+        if(sec < 0){
+          clearInterval(timer);
+          location.replace(location.pathname + "?v=" + Date.now());
+        }
+      }, 1000);
+    } else {
+      localStorage.removeItem("gh_pat");
+      alert("認証エラー(ステータス:" + res.status + ")。再度ボタンを押して正しいトークンを入力してください。");
+      btn.disabled = false;
+      btn.innerText = "🔄 Garminから最新データを取得（約45秒）";
+    }
+  });
+}
+</script>
+</body></html>
