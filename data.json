@@ -1,14 +1,14 @@
 {
   "updated_at": "2026-12-24",
   "steps": 81,
-  "step_goal": 1000,
+  "step_goal": 2500,
   "blood_pressure": "記録なし",
   "calories": 674.0,
   "body_battery": 32,
   "stress": 30,
   "sleep_hours": 6.8,
-  "score": 55,
-  "condition_summary": "エネルギー低めで慎重な休養日",
-  "exercise_advice": "術後すぐのため無理は禁物です。室内での足首の曲げ伸ばしや深呼吸を中心に行いましょう。",
-  "calorie_target": "消費カロリーが少ないため、腹八分目を意識し、タンパク質とビタミンを多く含む消化の良い食事を心がけましょう。"
+  "score": 65,
+  "condition_summary": "エネルギー不足の低調な状態",
+  "exercise_advice": "術後すぐのため無理は禁物です。室内での足首の曲げ伸ばしを中心に、歩数は上限内で慎重に。",
+  "calorie_target": "回復期のため、タンパク質を意識したバランスの良い食事で約1600kcalを目安に摂取しましょう。"
 }
