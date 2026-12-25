@@ -4,11 +4,11 @@
   "step_goal": 2500,
   "blood_pressure": "記録なし",
   "calories": 953.0,
-  "body_battery": 23,
+  "body_battery": 17,
   "stress": 39,
   "sleep_hours": 5.2,
-  "score": 45,
-  "condition_summary": "睡眠不足と疲労蓄積で慎重な休息が必要な状態",
-  "exercise_advice": "本日の歩数は控えめにし、ベッド上での足首の曲げ伸ばしや軽めの関節可動域訓練だけにしましょう。",
-  "calorie_target": "活動量が少ないため、腹八分目を意識し、回復を促すタンパク質とビタミンをしっかり摂りましょう。"
+  "score": 35,
+  "condition_summary": "睡眠不足と疲労蓄積",
+  "exercise_advice": "本日の歩数はすでに747歩です。BodyBatteryが17と極めて低いため、無理な歩行や運動は控え、室内での足首の曲げ伸ばし程度に留めましょう。",
+  "calorie_target": "活動量が少ないため、主食を控えめにしてタンパク質と野菜を中心に。総摂取カロリーは1400〜1600kcalを目安に調整してください。"
 }
