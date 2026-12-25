@@ -1,14 +1,14 @@
 {
   "updated_at": "2026-12-25",
-  "steps": 1557,
+  "steps": 2090,
   "step_goal": 2500,
   "blood_pressure": "記録なし",
-  "calories": 1971.0,
-  "body_battery": 17,
-  "stress": 40,
+  "calories": 2235.0,
+  "body_battery": 5,
+  "stress": 39,
   "sleep_hours": 5.2,
   "score": 45,
-  "condition_summary": "睡眠不足と疲労が蓄積",
-  "exercise_advice": "本日の歩数は残り943歩です。無理せず室内での足首運動やストレッチを優先しましょう。",
-  "calorie_target": "約1800kcal。組織の修復を促すため、良質なタンパク質とカルシウムをしっかり摂りましょう。"
+  "condition_summary": "睡眠不足と充電切れで疲労蓄積",
+  "exercise_advice": "本日の歩数はクリアしましたが、Body Batteryが極めて低いため追加の運動は厳禁です。足首の曲げ伸ばしや深呼吸を行い、今日は安静を最優先にして十分な休息をとってください。",
+  "calorie_target": "回復を促すため、高タンパク質で消化の良い食事を心がけましょう。間食を控え、栄養バランスの取れた食事で体重管理と身体の修復を支えてください。"
 }
