@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-24",
-  "steps": 1162,
+  "updated_at": "2026-12-25",
+  "steps": 747,
   "step_goal": 2500,
   "blood_pressure": "記録なし",
-  "calories": 2771.0,
-  "body_battery": 5,
-  "stress": 52,
-  "sleep_hours": 6.8,
-  "score": 35,
-  "condition_summary": "極度の疲労状態、要十分な休息",
-  "exercise_advice": "Body Batteryが極めて低いため歩行訓練は控え、ベッド上での足首の曲げ伸ばし等ごく軽微な運動のみに留めてください。",
-  "calorie_target": "活動量が少ないため過食を避け、術後の組織修復に必要なタンパク質とビタミンCを意識して摂取しましょう。"
+  "calories": 953.0,
+  "body_battery": 23,
+  "stress": 39,
+  "sleep_hours": 5.2,
+  "score": 45,
+  "condition_summary": "睡眠不足と疲労蓄積で慎重な休息が必要な状態",
+  "exercise_advice": "本日の歩数は控えめにし、ベッド上での足首の曲げ伸ばしや軽めの関節可動域訓練だけにしましょう。",
+  "calorie_target": "活動量が少ないため、腹八分目を意識し、回復を促すタンパク質とビタミンをしっかり摂りましょう。"
 }
