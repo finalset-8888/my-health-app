@@ -1,14 +1,14 @@
 {
   "updated_at": "2026-12-25",
-  "steps": 747,
+  "steps": 1557,
   "step_goal": 2500,
   "blood_pressure": "記録なし",
-  "calories": 953.0,
+  "calories": 1971.0,
   "body_battery": 17,
-  "stress": 39,
+  "stress": 40,
   "sleep_hours": 5.2,
   "score": 45,
-  "condition_summary": "睡眠不足と低エネルギーで疲労困憊の状態",
-  "exercise_advice": "本日の歩数は残りわずかです。無理に歩かず、ベッド上での足首の曲げ伸ばしのみにしましょう。",
-  "calorie_target": "回復優先のため約1500kcal。タンパク質と消化の良い食事を心がけ、栄養をしっかり補給しましょう。"
+  "condition_summary": "睡眠不足と疲労が蓄積",
+  "exercise_advice": "本日の歩数は残り943歩です。無理せず室内での足首運動やストレッチを優先しましょう。",
+  "calorie_target": "約1800kcal。組織の修復を促すため、良質なタンパク質とカルシウムをしっかり摂りましょう。"
 }
