@@ -1,14 +1,14 @@
 {
   "updated_at": "2026-12-26",
-  "steps": 80,
+  "steps": 3505,
   "step_goal": 2500,
   "blood_pressure": "記録なし",
-  "calories": 814.0,
-  "body_battery": 51,
-  "stress": 22,
+  "calories": 2685.0,
+  "body_battery": 5,
+  "stress": 40,
   "sleep_hours": 6.0,
-  "score": 70,
-  "condition_summary": "術後回復期で安定した状態",
-  "exercise_advice": "本日はまだ歩数が少ないですが、焦らず室内での足首の曲げ伸ばしや深呼吸を中心に行いましょう。",
-  "calorie_target": "活動量が少ないため、主食を控えめにして高タンパク質で消化の良い食事を心がけ、約1400kcalを目安にしましょう。"
+  "score": 45,
+  "condition_summary": "強い疲労と歩数超過で要警戒",
+  "exercise_advice": "本日の歩数が上限を超えBody Batteryも極めて低いため、運動は完全オフにして股関節を休ませてください。",
+  "calorie_target": "消費カロリーを考慮しつつ、回復を促す良質なタンパク質とビタミンCを意識したバランスの良い食事を心がけましょう。"
 }
