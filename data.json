@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-26",
-  "steps": 3505,
+  "updated_at": "2026-12-27",
+  "steps": 76,
   "step_goal": 2500,
   "blood_pressure": "記録なし",
-  "calories": 2685.0,
-  "body_battery": 5,
-  "stress": 40,
-  "sleep_hours": 6.0,
+  "calories": 835.0,
+  "body_battery": 34,
+  "stress": 31,
+  "sleep_hours": 6.4,
   "score": 45,
-  "condition_summary": "強い疲労と歩数超過で要警戒",
-  "exercise_advice": "本日の歩数が上限を超えBody Batteryも極めて低いため、運動は完全オフにして股関節を休ませてください。",
-  "calorie_target": "消費カロリーを考慮しつつ、回復を促す良質なタンパク質とビタミンCを意識したバランスの良い食事を心がけましょう。"
+  "condition_summary": "術後早期で回復途上の疲労状態",
+  "exercise_advice": "本日は歩数を控え、ベッド上での足首の曲げ伸ばしや深呼吸を優しく行いましょう。",
+  "calorie_target": "活動量が少ないため、主食を控えめにして高タンパク・低脂質な食事を心がけましょう。"
 }
