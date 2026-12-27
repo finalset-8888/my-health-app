@@ -1,14 +1,14 @@
 {
   "updated_at": "2026-12-27",
-  "steps": 183,
+  "steps": 1265,
   "step_goal": 2500,
   "blood_pressure": "記録なし",
-  "calories": 1025.0,
-  "body_battery": 27,
-  "stress": 36,
+  "calories": 2837.0,
+  "body_battery": 5,
+  "stress": 49,
   "sleep_hours": 6.4,
-  "score": 45,
-  "condition_summary": "強い疲労とエネルギー不足です",
-  "exercise_advice": "術後まもないため歩行は控え、ベッド上での足首の曲げ伸ばしや深呼吸を中心に行いましょう。",
-  "calorie_target": "回復期のため活動量は少なめです。過食を避け、タンパク質とビタミンを意識したバランスの良い食事を心がけてください。"
+  "score": 25,
+  "condition_summary": "極度の疲労状態、安静第一",
+  "exercise_advice": "本日の歩数は十分に達しています。追加の歩行は控え、足首の曲げ伸ばしのみ行いましょう。",
+  "calorie_target": "消費カロリーを考慮し約2200kcal。タンパク質とカルシウムを意識した食事を摂りましょう。"
 }
