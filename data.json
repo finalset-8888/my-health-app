@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-27",
-  "steps": 1265,
+  "updated_at": "2026-12-28",
+  "steps": 122,
   "step_goal": 2500,
   "blood_pressure": "記録なし",
-  "calories": 2837.0,
-  "body_battery": 5,
-  "stress": 49,
-  "sleep_hours": 6.4,
-  "score": 25,
-  "condition_summary": "極度の疲労状態、安静第一",
-  "exercise_advice": "本日の歩数は十分に達しています。追加の歩行は控え、足首の曲げ伸ばしのみ行いましょう。",
-  "calorie_target": "消費カロリーを考慮し約2200kcal。タンパク質とカルシウムを意識した食事を摂りましょう。"
+  "calories": 708.0,
+  "body_battery": 26,
+  "stress": 36,
+  "sleep_hours": 5.5,
+  "score": 45,
+  "condition_summary": "睡眠不足と疲労蓄積で慎重な休息が必要",
+  "exercise_advice": "本日は無理な歩行を控え、ベッド上での足首の曲げ伸ばしや深呼吸中心にしましょう。",
+  "calorie_target": "活動量が少ないため約1500kcalを目安に。消化の良いタンパク質と野菜を意識してください。"
 }
