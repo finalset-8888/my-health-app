@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-29",
-  "steps": 2073,
+  "updated_at": "2026-12-30",
+  "steps": 1320,
   "step_goal": 2500,
   "blood_pressure": "記録なし",
-  "calories": 2777.0,
+  "calories": 2392.0,
   "body_battery": 5,
-  "stress": 51,
-  "sleep_hours": 6.7,
-  "score": 35,
-  "condition_summary": "極度の疲労とエネルギー枯渇",
-  "exercise_advice": "Body Batteryが極めて低いため追加の歩行は控え、ベッド上での足首の曲げ伸ばしのみに留めてください。",
-  "calorie_target": "回復優先のため消化に良い炭水化物と良質なタンパク質を摂り、消費カロリーに対し過不足ない食事を心がけてください。"
+  "stress": 47,
+  "sleep_hours": 5.7,
+  "score": 45,
+  "condition_summary": "睡眠不足とエネルギー枯渇",
+  "exercise_advice": "本日の歩数は残りわずかです。無理に歩かず、ベッド上で足首の曲げ伸ばしを行いましょう。",
+  "calorie_target": "回復優先のため、タンパク質と消化の良い炭水化物をしっかり摂りエネルギーを補給しましょう。"
 }
