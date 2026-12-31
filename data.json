@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-30",
-  "steps": 1320,
+  "updated_at": "2026-12-31",
+  "steps": 2785,
   "step_goal": 2500,
   "blood_pressure": "記録なし",
-  "calories": 2392.0,
+  "calories": 3108.0,
   "body_battery": 5,
-  "stress": 47,
-  "sleep_hours": 5.7,
+  "stress": 51,
+  "sleep_hours": 6.0,
   "score": 45,
-  "condition_summary": "睡眠不足とエネルギー枯渇",
-  "exercise_advice": "本日の歩数は残りわずかです。無理に歩かず、ベッド上で足首の曲げ伸ばしを行いましょう。",
-  "calorie_target": "回復優先のため、タンパク質と消化の良い炭水化物をしっかり摂りエネルギーを補給しましょう。"
+  "condition_summary": "バッテリー枯渇と歩数超過で疲労蓄積",
+  "exercise_advice": "本日は歩数が上限を超えBBも5です。追加の歩行は控え、ベッド上での足首の曲げ伸ばしのみにしましょう。",
+  "calorie_target": "消費カロリーは高いですが活動量は控えめに。タンパク質と野菜を中心に、腹八分目を意識した栄養摂取を心がけてください。"
 }
