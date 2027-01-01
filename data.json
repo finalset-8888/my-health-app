@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-31",
-  "steps": 2785,
+  "updated_at": "2027-01-01",
+  "steps": 1596,
   "step_goal": 2500,
   "blood_pressure": "記録なし",
-  "calories": 3108.0,
+  "calories": 3798.0,
   "body_battery": 5,
-  "stress": 51,
-  "sleep_hours": 6.0,
-  "score": 45,
-  "condition_summary": "バッテリー枯渇と歩数超過で疲労蓄積",
-  "exercise_advice": "本日は歩数が上限を超えBBも5です。追加の歩行は控え、ベッド上での足首の曲げ伸ばしのみにしましょう。",
-  "calorie_target": "消費カロリーは高いですが活動量は控えめに。タンパク質と野菜を中心に、腹八分目を意識した栄養摂取を心がけてください。"
+  "stress": 59,
+  "sleep_hours": 5.8,
+  "score": 35,
+  "condition_summary": "極度の疲労と睡眠不足",
+  "exercise_advice": "Body Batteryが枯渇しています。本日の追加歩行は避け、足首の曲げ伸ばしのみ行いましょう。",
+  "calorie_target": "消費カロリーが大きいですが、術後で代謝も乱れがちです。タンパク質と水分をしっかり摂り過食は控えましょう。"
 }
